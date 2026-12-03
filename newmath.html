@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>香海正覺蓮社佛教正慧小學｜三年級數學科課業：除法 (3.2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --main:#1e6091;--main2:#124366;
+  --teal:#2a9d8f;--teal2:#1f7a6f;
+  --warm:#e07a2e;--warm2:#b85d18;
+  --red:#d9386a;--red2:#a31d47;
+  --green:#2b9348;--green2:#1b6330;
+  --dark:#1e293b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:'Noto Sans TC',"PingFang HK","Microsoft JhengHei",sans-serif;
+  color:var(--dark);min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(135deg,#eef5fb 0%,#f6f9fc 50%,#edf6f9 100%);
+  padding-bottom:40px;
+}
+.hidden{display:none!important}
+button{
+  font-family:inherit;cursor:pointer;border:none;border-radius:12px;
+  font-size:15px;font-weight:800;padding:9px 14px;min-height:42px;
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.btn{background:linear-gradient(180deg,#2b7bb9,var(--main));color:#fff;box-shadow:0 4px 0 var(--main2),0 6px 12px rgba(30,96,145,.2)}
+.btn.teal{background:linear-gradient(180deg,#3cbfae,var(--teal));color:#fff;box-shadow:0 4px 0 var(--teal2),0 6px 12px rgba(42,157,143,.2)}
+.btn.warm{background:linear-gradient(180deg,#f59e0b,var(--warm));color:#fff;box-shadow:0 4px 0 var(--warm2),0 6px 12px rgba(224,122,46,.22)}
+.btn.red{background:linear-gradient(180deg,#ec4899,var(--red));color:#fff;box-shadow:0 4px 0 var(--red2),0 6px 12px rgba(217,56,106,.22)}
+.btn.green{background:linear-gradient(180deg,#40b560,var(--green));color:#fff;box-shadow:0 4px 0 var(--green2),0 6px 12px rgba(43,147,72,.22)}
+.btn.gray{background:linear-gradient(180deg,#94a3b8,#64748b);color:#fff;box-shadow:0 4px 0 #475569,0 6px 10px rgba(0,0,0,.12)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn.on{outline:3px solid #facc15;box-shadow:0 0 0 5px rgba(250,204,21,.35)}
+.pulse{animation:pulseBtn 1.3s infinite}
+@keyframes pulseBtn{50%{transform:scale(1.04);box-shadow:0 4px 0 var(--red2),0 0 18px rgba(217,56,106,.55)}}
+
+/* ===== 3D 放大立體物件（支援圖片 + SVG 備援） ===== */
+.o{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:var(--s,50px);height:var(--s,50px);flex:0 0 auto;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.25));
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+  position:relative;
+}
+.o svg,.o img{width:100%;height:100%;pointer-events:none;object-fit:contain}
+.o img.coin-img{border-radius:50%;object-fit:cover;box-shadow:inset 0 0 0 1.5px #94a3b8}
+.item{cursor:pointer}
+.item:hover{transform:translateY(-6px) rotate(-6deg) scale(1.12)}
+.ghosted{opacity:.25}
+.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:perspective(400px) translateZ(110px) rotateY(180deg) scale(.2)}to{transform:none}}
+.ghost{opacity:.32;filter:grayscale(.4)}
+
+/* ===== 十位立體包裝 ===== */
+.pack{
+  display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;
+  padding:8px 10px 6px;border-radius:16px;background:rgba(255,255,255,.85);
+  border:2px solid #cbd5e1;transition:transform .22s,box-shadow .22s;
+}
+.pack:hover{transform:perspective(600px) rotateX(12deg) translateY(-5px) scale(1.04);box-shadow:0 10px 18px rgba(0,0,0,.12)}
+.tube{
+  position:relative;display:flex;align-items:center;padding:6px 12px;border-radius:22px;
+  border:2px solid #fff;transform:perspective(600px) rotateX(14deg);
+  box-shadow:inset 0 -5px 8px rgba(0,0,0,.12),0 6px 10px rgba(0,0,0,.16);
+}
+.tube::after{
+  content:'';position:absolute;left:8px;right:8px;top:3px;height:30%;border-radius:18px;
+  background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none;
+}
+.tube .o{margin:0 -4px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.tube.bag{background:linear-gradient(180deg,#fef3c7,#fde68a);border-color:#f59e0b}
+.tube.tube{background:linear-gradient(180deg,#e0f2fe,#bae6fd);border-color:#38bdf8}
+.pack small{font-weight:900;margin-top:4px;color:var(--dark);font-size:13px}
+.pack b{font-size:12.5px;color:var(--red);font-weight:900}
+.newPack{animation:packIn .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes packIn{from{transform:perspective(500px) translateZ(160px) rotateX(80deg) scale(.3)}to{transform:none}}
+
+/* ===== 登入視窗 ===== */
+#login{
+  max-width:740px;margin:28px auto;background:#fff;border:3px solid var(--main);
+  border-radius:22px;padding:24px 28px;box-shadow:0 16px 40px rgba(15,23,42,.12);text-align:center;
+}
+.schoolTag{display:inline-block;background:var(--main);color:#fff;font-size:13px;font-weight:800;padding:4px 14px;border-radius:99px;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.pick button{background:#f8fafc;color:var(--dark);border:2px solid #cbd5e1;min-width:56px;box-shadow:0 3px 0 #cbd5e1}
+.pick button.on{background:linear-gradient(180deg,#2b7bb9,var(--main));color:#fff;border-color:var(--main2);box-shadow:0 3px 0 var(--main2);transform:translateY(-2px)}
+
+/* ===== 頂部導航列 ===== */
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:linear-gradient(90deg,#1e6091,#2a7fb8,#2a9d8f);
+  color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+}
+header .title{font-weight:900;font-size:18px;flex:1;min-width:220px}
+header .title small{display:block;font-weight:700;font-size:12px;opacity:.92}
+.chip{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px}
+#prog span{font-size:16px;cursor:pointer;margin:0 2px}
+
+.tabs{max-width:1240px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto}
+.tab{
+  background:#fff;color:var(--dark);border:2px solid #cbd5e1;box-shadow:0 3px 0 #cbd5e1;
+  white-space:nowrap;display:flex;align-items:center;gap:6px;
+}
+.tab .o{--s:28px}
+.tab.on{background:#eff6ff;border-color:var(--main);color:var(--main);box-shadow:0 3px 0 var(--main);transform:translateY(-2px)}
+.tab.challenge-tab{border-color:#f59e0b;background:#fffbeb;color:#b45309}
+.tab.challenge-tab.on{background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;border-color:#92400e}
+
+/* ===== 題目橫幅 ===== */
+.qcard{
+  max-width:1210px;margin:12px auto 0;background:#fff;border:2px solid #93c5fd;
+  border-radius:16px;padding:12px 18px;box-shadow:0 6px 0 #dbeafe,0 10px 20px rgba(15,23,42,.06);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+}
+.qtext{font-size:20px;font-weight:900;line-height:1.55;flex:1;min-width:260px}
+.qtext small{font-size:14px;color:var(--main);font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.modeBadge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:900}
+.modeBadge.share{background:#dbeafe;color:#1d4ed8;border:1.5px solid #60a5fa}
+.modeBadge.group{background:#dcfce7;color:#15803d;border:1.5px solid #4ade80}
+mark{background:#fef08a;color:#9a3412;border-radius:6px;padding:1px 5px;box-shadow:0 0 0 2px #facc15}
+
+/* 第 3 題「問題一 / 問題二」切換列 */
+.subq-bar{
+  width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin-top:8px;padding-top:10px;border-top:2px dashed #cbd5e1;
+}
+.subq-btn{
+  padding:8px 18px;min-height:42px;border-radius:12px;font-size:16px;font-weight:900;
+  border:2.5px solid #94a3b8;background:#f8fafc;color:#334155;box-shadow:0 3px 0 #cbd5e1;
+}
+.subq-btn.active-1{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;border-color:#1e3a8a;box-shadow:0 3px 0 #1e3a8a}
+.subq-btn.active-2{background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;border-color:#92400e;box-shadow:0 3px 0 #92400e}
+
+/* ===== 主雙欄區（基礎引導模式：先全螢幕專注分物 ➔ 按下一步縮小展開右側答題區） ===== */
+.main{
+  max-width:1240px;margin:10px auto 0;display:grid;grid-template-columns:1.25fr 1fr;
+  gap:16px;padding:0 16px;align-items:start;transition:all .3s ease;
+}
+.main.full-sim-mode{grid-template-columns:1fr;max-width:1080px}
+.main.full-sim-mode .scene{padding:20px 24px}
+.main.full-sim-mode .supply{min-height:115px;padding:14px}
+.main.full-sim-mode .targets{gap:16px}
+@media(max-width:1020px){.main{grid-template-columns:1fr}}
+
+/* ===== 3D 透視舞台網格場景 ===== */
+.scene{
+  border-radius:20px;padding:16px;
+  box-shadow:0 12px 28px rgba(15,23,42,.1),inset 0 0 0 3px rgba(255,255,255,.85);
+  position:relative;overflow:hidden;isolation:isolate;border:2px solid #cbd5e1;
+}
+.scene::before{
+  content:'';position:absolute;left:-50%;right:-50%;bottom:-8%;height:52%;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.65) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.65) 2px,transparent 2px);
+  background-size:44px 44px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;
+}
+.scene.home{background:linear-gradient(180deg,#e0f2fe,#f0f9ff 55%,#bae6fd)}
+.scene.shop{background:linear-gradient(180deg,#eef2ff,#f8fafc 55%,#e0e7ff)}
+.scene.kitchen{background:linear-gradient(180deg,#fef9c3,#fffbeb 55%,#fde68a)}
+.scene.gym{background:linear-gradient(180deg,#ede9fe,#f5f3ff 55%,#ddd6fe)}
+.scene.fruit{background:linear-gradient(180deg,#fce7f3,#fdf2f8 55%,#fbcfe8)}
+
+.zoneHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.zoneTitle{font-weight:900;font-size:16px;color:var(--dark);display:flex;align-items:center;gap:8px}
+.tag{background:#fff;border:1.5px solid #cbd5e1;border-radius:99px;padding:2px 10px;font-size:13px;color:var(--red);font-weight:900}
+
+/* 待分物品區（分物完成後，餘下物件直接留在此高亮顯示，絕無文字劇透） */
+.supply{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-height:96px;padding:12px;
+  background:rgba(255,255,255,.9);border:2.5px dashed var(--warm);border-radius:16px;
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.05);transition:all .25s ease;
+}
+.supply.rem-mode{
+  border:3px solid var(--red);background:#fff1f2;
+  box-shadow:0 0 0 4px rgba(217,56,106,.15),inset 0 3px 8px rgba(217,56,106,.08);
+}
+.supply .rem-item{cursor:pointer;animation:glowO .85s infinite alternate}
+@keyframes glowO{to{filter:drop-shadow(0 0 8px #f43f5e) drop-shadow(0 0 3px #f43f5e)}}
+
+.coin-group-ring{
+  display:inline-flex;align-items:center;gap:3px;padding:5px 10px;border:3px solid var(--green);
+  background:#dcfce7;border-radius:99px;margin:2px;box-shadow:0 3px 0 #86efac;animation:pop .4s ease-out both;
+}
+.coin-group-ring small{font-weight:900;color:var(--green2);font-size:13px;margin-left:4px}
+.coin-sel{outline:3.5px solid var(--red);border-radius:50%;background:#ffe4e6;transform:translateY(-5px) scale(1.12)}
+
+/* 容器目標區 */
+.targets{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.target{
+  position:relative;background:linear-gradient(180deg,#ffffff,#f8fafc);
+  border:2.5px solid #93c5fd;border-radius:18px;padding:10px;text-align:center;
+  flex:1;min-width:120px;transform:perspective(800px) rotateX(5deg);
+  box-shadow:0 7px 0 #bfdbfe,0 12px 20px rgba(15,23,42,.1);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.target.hover{border-color:var(--warm);transform:perspective(800px) translateY(-5px) scale(1.03);box-shadow:0 10px 0 #fed7aa,0 16px 24px rgba(0,0,0,.15)}
+.target.cur{border-color:var(--warm);box-shadow:0 7px 0 #fed7aa,0 0 0 4px rgba(245,158,11,.35)}
+.target.bonus{border-color:var(--red);background:linear-gradient(180deg,#fff,#fff1f2)}
+.nm{font-weight:900;font-size:15px;color:var(--dark);margin-bottom:4px}
+.cnt{font-size:16px;font-weight:900;color:var(--main);margin-top:4px}
+
+/* 第 1 題：人物瓷碟 */
+.plate{
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px;
+  min-height:84px;margin:6px auto 4px;padding:10px;border-radius:50%/28%;
+  background:radial-gradient(ellipse at 50% 40%,#ffffff 55%,#e2e8f0);
+  border:2px solid #cbd5e1;box-shadow:0 5px 0 #cbd5e1,inset 0 3px 6px rgba(0,0,0,.06);
+}
+
+/* 第 3 題：百寶保鮮盒（6 格） */
+.egg-carton-card{
+  flex:0 0 auto;width:206px;background:linear-gradient(180deg,#e0f2fe,#bae6fd);
+  border:3px solid #0284c7;border-radius:18px;padding:10px;
+  box-shadow:0 8px 0 #0369a1,0 12px 20px rgba(0,0,0,.14);position:relative;
+}
+.egg-carton-card::before{
+  content:'';position:absolute;top:-8px;left:22px;right:22px;height:8px;
+  background:#38bdf8;border-radius:8px 8px 0 0;border:2px solid #0369a1;border-bottom:none;
+}
+.egg-carton-card.full{border-color:#2b9348;box-shadow:0 8px 0 #1b6330,0 12px 20px rgba(0,0,0,.14)}
+.egg-carton-card .nm{color:#0c4a6e;font-size:14px}
+.egg-tray-grid{
+  display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;
+  padding:8px 6px;background:rgba(255,255,255,.78);border-radius:12px;
+  border:2px solid #7dd3fc;box-shadow:inset 0 3px 6px rgba(2,132,199,.18);
+}
+.egg-Socket{
+  width:54px;height:54px;border-radius:12px;
+  background:radial-gradient(circle at 50% 60%,#e0f2fe 0%,#f0f9ff 100%);
+  border:1.8px dashed #7dd3fc;display:flex;align-items:center;justify-content:center;
+}
+.egg-Socket .o{--s:46px}
+
+/* 第 4 題：編織籃子 */
+.woven-basket-card{
+  flex:0 0 calc(25% - 10px);min-width:136px;background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  border:3px solid #d97706;border-radius:16px;padding:8px;
+  box-shadow:0 7px 0 #b45309,0 10px 18px rgba(0,0,0,.12);
+}
+.basket-body{
+  position:relative;min-height:80px;padding:8px 6px 6px;border-radius:8px 8px 18px 18px;
+  border:3px solid #b45309;
+  background:repeating-linear-gradient(45deg,rgba(180,83,9,.16) 0 6px,transparent 6px 12px),
+             repeating-linear-gradient(-45deg,rgba(217,119,6,.18) 0 6px,transparent 6px 12px),
+             linear-gradient(180deg,#fde68a,#f59e0b);
+  box-shadow:inset 0 4px 8px rgba(120,53,15,.25);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;
+}
+.basket-rim{height:8px;background:linear-gradient(90deg,#b45309,#f59e0b,#b45309);border-radius:6px;margin-bottom:2px}
+
+/* 第 5 題：靜香愛心曲奇禮物袋（7 格） */
+.orange-bag-card{
+  flex:0 0 auto;width:214px;background:rgba(255,255,255,.94);
+  border:3px solid #ec4899;border-radius:18px;padding:14px 8px 8px;
+  position:relative;box-shadow:0 8px 0 #be185d,0 12px 20px rgba(0,0,0,.12);
+}
+.orange-bag-card::before{
+  content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  width:60px;height:14px;border:4px solid #ec4899;border-bottom:none;border-radius:14px 14px 0 0;
+}
+.orange-bag-card.full{border-color:#2b9348;box-shadow:0 8px 0 #1b6330,0 12px 20px rgba(0,0,0,.12)}
+.orange-bag-mesh{
+  display:grid;grid-template-columns:repeat(4,44px);gap:5px;justify-content:center;
+  padding:8px 4px;border-radius:14px;border:2px dashed #f472b6;
+  background:linear-gradient(180deg,#fdf2f8,#fce7f3);
+  box-shadow:inset 0 3px 8px rgba(236,72,153,.14);
+}
+.orange-slot{
+  width:44px;height:44px;border-radius:50%;border:1.8px dashed #f9a8d4;
+  background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;position:relative;
+}
+.orange-slot.f{border:2px solid #ec4899;background:#fff1f2}
+.orange-slot .o{--s:38px}
+.orange-slot.owe{border:2px dashed var(--red);background:#fff1f2}
+.orange-slot.owe::after{
+  content:'欠1';position:absolute;font-size:11px;font-weight:900;color:var(--red);
+  background:rgba(255,255,255,.92);padding:0 3px;border-radius:4px;
+}
+
+.inzone-ctrl-card{
+  display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px;
+  border:2.5px dashed #64748b;border-radius:16px;background:rgba(255,255,255,.78);min-width:140px;
+}
+
+/* 第 2 題：加購豆沙包展示區 */
+.pen-showcase{
+  display:flex;flex-wrap:wrap;gap:10px;min-height:105px;padding:12px;
+  background:rgba(255,255,255,.92);border:2.5px solid #60a5fa;border-radius:16px;align-items:center;
+}
+.pen-card{
+  display:flex;flex-direction:column;align-items:center;
+  background:linear-gradient(180deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;
+  border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 #fcd34d;
+  animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;
+}
+.pen-card small{font-weight:900;font-size:13px;color:#92400e;margin-top:2px}
+
+.muted{font-size:14.5px;color:#64748b;font-weight:700}
+.live{
+  margin:10px 0 8px;font-size:18px;font-weight:900;text-align:center;background:#fff;
+  border:2px solid #cbd5e1;border-radius:14px;padding:10px 12px;min-height:48px;line-height:1.5;
+  box-shadow:0 4px 0 #e2e8f0;
+}
+.live b{color:var(--main);font-size:22px}
+.bubble{
+  display:flex;gap:10px;align-items:center;background:#fffbeb;border-radius:14px;
+  padding:10px 14px;border:2px solid #facc15;box-shadow:0 4px 0 #fde047;
+}
+#msg{font-size:15.5px;font-weight:800;line-height:1.45;color:#78350f}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;align-items:center}
+
+/* ===== 右側答題區 ===== */
+.ansPanel{background:#fff;border:2px solid #cbd5e1;border-radius:20px;padding:14px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.sec{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.sec h3{margin:0 0 8px;font-size:16px;font-weight:900;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--main)}
+.req{background:var(--red);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
+.hint{font-size:13px;color:var(--teal);font-weight:800}
+
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:8px;align-items:center;border:2px solid #cbd5e1;border-radius:10px;padding:7px 10px;cursor:pointer;background:#fff;transition:all .12s}
+.opt:hover{border-color:var(--main);background:#f0f9ff}
+.opt .box2{width:22px;height:22px;border:2px solid #64748b;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:0 0 auto}
+.opt.on{border-color:var(--main);background:#e0f2fe;box-shadow:0 3px 0 var(--main)}
+.opt.on .box2{background:var(--main);border-color:var(--main)}
+.opt b{font-size:15px}
+
+.eqRow{font-size:20px;font-weight:900;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+input.num{
+  width:58px;height:42px;font-size:20px;font-weight:900;text-align:center;
+  border:2.5px solid #94a3b8;border-radius:10px;font-family:inherit;background:#fff;
+}
+input.num:focus{border-color:var(--warm);outline:none;background:#fffbeb}
+input.num.ok{border-color:var(--green);background:#dcfce7;color:#14532d}
+input.num.bad{border-color:var(--red);background:#ffe4e6;color:#881337;animation:shake .4s}
+
+.ldWrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+table.ld{border-collapse:collapse;font-size:22px;font-weight:900}
+table.ld td{padding:3px 6px;text-align:center;min-width:46px;height:44px}
+td.br{border-top:3px solid var(--dark);border-left:3px solid var(--dark);border-top-left-radius:10px;letter-spacing:2px}
+td.line{border-top:3px solid var(--dark)}
+
+.times{display:flex;flex-wrap:wrap;gap:4px;max-width:250px}
+.times span{background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:2px 7px;font-size:13px;font-weight:800}
+.times span.over{opacity:.35;text-decoration:line-through}
+.times span.best-match{background:#dcfce7;border:2px solid #16a34a;color:#15803d;transform:scale(1.05);box-shadow:0 2px 6px rgba(22,163,74,.2)}
+.sent{font-size:18px;font-weight:900;line-height:2.2}
+.fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:800;line-height:1.55}
+.fb.good{background:#dcfce7;border:2px solid #4ade80;color:#14532d}
+.fb.bad{background:#ffe4e6;border:2px solid #f43f5e;color:#881337}
+.fb.info{background:#fef9c3;border:2px solid #facc15;color:#713f12}
+
+/* ===== 4 題小挑戰與表揚卡 ===== */
+#challengePanel{max-width:1100px;margin:14px auto;padding:0 16px}
+.chCard{background:#fff;border:2.5px solid #cbd5e1;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 0 #e2e8f0}
+.chHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chSimBox{background:#f8fafc;border:2px dashed #94a3b8;border-radius:14px;padding:12px;margin:10px 0}
+.chVisualStage{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:68px;padding:8px;background:#fff;border-radius:10px;border:1.5px solid #e2e8f0;margin-top:8px}
+.chMiniGroup{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;background:#eff6ff;border:2px solid #60a5fa;border-radius:10px;font-weight:900;font-size:13px;animation:pop .35s ease-out both}
+.chMiniGroup.rem{background:#fff1f2;border-color:#f43f5e;color:#be123c}
+.chMiniGroup.added{background:#dcfce7;border-color:#22c55e;color:#15803d}
+
+.praise-card-wrapper{position:relative;max-width:520px;margin:12px auto;border:4px solid #1e293b;border-radius:16px;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.22);background:#fffdf5}
+.praise-card-wrapper img{width:100%;height:auto;display:block}
+.praise-overlay-class{position:absolute;top:27.2%;left:16.5%;transform:translate(-50%,-50%);font-size:clamp(18px,3.8vw,28px);font-weight:900;color:#1e3a8a}
+.praise-overlay-seat{position:absolute;top:27.2%;left:43%;transform:translate(-50%,-50%);font-size:clamp(18px,3.8vw,28px);font-weight:900;color:#1e3a8a}
+.praise-overlay-tick{position:absolute;font-size:clamp(18px,3.5vw,26px);color:#e11d48;font-weight:900}
+
+/* ===== 彈窗、3D 飛行、雙向連動、基礎引導進度條 ===== */
+.modalBg{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:80;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:#fff;border-radius:20px;padding:20px;max-width:940px;width:100%;max-height:92vh;overflow:auto;border:3px solid var(--main)}
+table.rec{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+table.rec th,table.rec td{border:1px solid #cbd5e1;padding:6px;text-align:center}
+table.rec th{background:#e0f2fe;color:var(--main)}
+.flyer{position:fixed;z-index:99;pointer-events:none}
+.flyer.drag{filter:drop-shadow(0 14px 8px rgba(0,0,0,.3))}
+.fx{position:fixed;z-index:98;pointer-events:none;font-size:24px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+
+.link-glow{outline:4px solid #facc15!important;box-shadow:0 0 0 6px rgba(250,204,21,.45),0 10px 24px rgba(0,0,0,.18)!important;animation:pulseLink .9s ease-in-out infinite alternate!important}
+@keyframes pulseLink{from{transform:scale(1)}to{transform:scale(1.03)}}
+.link-banner{background:#fef9c3;border:2px solid #eab308;color:#854d0e;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:900;margin-bottom:8px;text-align:center;animation:pop .25s ease-out}
+.swipe-badge{display:inline-flex;align-items:center;gap:4px;background:#e11d48;color:#fff;font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:99px;margin-left:6px;box-shadow:0 2px 6px rgba(225,29,72,.35)}
+.quick-fill-btn{margin-top:6px;padding:4px 9px!important;min-height:28px!important;font-size:12px!important;border-radius:8px!important;width:100%}
+.rem-warn-banner{background:#fff1f2;border:2.5px solid #e11d48;color:#9f1239;border-radius:12px;padding:8px 12px;font-size:14.5px;font-weight:900;margin-top:6px;animation:shake .4s}
+
+.scaffold-bar{display:flex;gap:6px;margin-bottom:12px;background:#f1f5f9;padding:8px;border-radius:12px;border:1.5px solid #cbd5e1;flex-wrap:wrap}
+.sc-step{flex:1;min-width:105px;text-align:center;padding:6px 8px;border-radius:8px;font-size:13px;font-weight:900;background:#e2e8f0;color:#64748b;transition:all .2s}
+.sc-step.done{background:#dcfce7;color:#15803d;border:1.5px solid #4ade80}
+.sc-step.active{background:linear-gradient(180deg,#2b7bb9,var(--main));color:#fff;box-shadow:0 3px 8px rgba(30,96,145,.3);transform:translateY(-1px)}
+.sec.locked-sec{display:none!important}
+.sec.active-focus-sec{border:2.5px solid var(--main);background:#f0f9ff;box-shadow:0 6px 16px rgba(30,96,145,.1);animation:pop .3s ease-out}
+.next-step-banner{
+  margin-top:14px;padding:16px 20px;background:linear-gradient(180deg,#f0fdf4,#dcfce7);
+  border:3px solid #22c55e;border-radius:18px;text-align:center;
+  box-shadow:0 8px 0 #86efac,0 12px 24px rgba(22,163,74,.18);
+  animation:pop .4s cubic-bezier(.2,1.4,.4,1) both;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 仿真立體物件 SVG 備援與圖庫 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="gSilver" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></radialGradient>
+  <linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+  <radialGradient id="gCookie" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fde68a"/><stop offset=".6" stop-color="#d97706"/><stop offset="1" stop-color="#92400e"/></radialGradient>
+  <radialGradient id="gMooncake" cx="35%" cy="30%" r="78%"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></radialGradient>
+  <radialGradient id="gMarble" cx="32%" cy="28%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#67e8f9"/><stop offset=".75" stop-color="#0284c7"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>
+  <radialGradient id="gRose" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#e11d48"/><stop offset="1" stop-color="#881337"/></radialGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+</defs>
+
+<!-- 豆沙包（1:1 還原 豆沙包.png：深啡紅頂面 DORAEMON + 米黃色雙層餅邊） -->
+<symbol id="dorayaki" viewBox="0 0 64 64">
+  <ellipse cx="32" cy="40" rx="28" ry="18" fill="#f5e6ba" stroke="#111" stroke-width="3"/>
+  <ellipse cx="32" cy="34" rx="28" ry="17" fill="#f5e6ba" stroke="#111" stroke-width="3"/>
+  <ellipse cx="32" cy="27" rx="24" ry="16" fill="#8f6359" stroke="#111" stroke-width="3"/>
+  <text x="32" y="29" text-anchor="middle" font-size="6.5" font-weight="900" fill="#543630" letter-spacing="1" font-family="Arial,sans-serif">DORAEMON</text>
+</symbol>
+
+<!-- 香港壹圓硬幣（1:1 還原 1元.jfif 銀色硬幣備援） -->
+<symbol id="coin" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="28" fill="url(#gSilver)" stroke="#475569" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="20" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="#334155">壹</text>
+  <text x="44" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="#334155">圓</text>
+  <text x="32" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b" font-family="Georgia,serif">1</text>
+  <text x="32" y="48" text-anchor="middle" font-size="7" font-weight="800" fill="#334155">2015</text>
+  <text x="32" y="56" text-anchor="middle" font-size="6.2" font-weight="900" fill="#334155">ONE DOLLAR</text>
+</symbol>
+
+<!-- 胖虎演唱會立體發光螢光棒 -->
+<symbol id="glowstick" viewBox="0 0 64 64">
+  <g transform="rotate(-32 32 32)">
+    <rect x="25" y="6" width="14" height="36" rx="7" fill="url(#gGlow)" stroke="#c2410c" stroke-width="2"/>
+    <rect x="28" y="10" width="3.5" height="28" rx="2" fill="#fff" opacity=".65"/>
+    <rect x="27" y="42" width="10" height="16" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+    <circle cx="32" cy="48" r="2" fill="#ef4444"/>
+  </g>
+</symbol>
+
+<!-- 靜香愛心朱古力曲奇餅 -->
+<symbol id="cookie" viewBox="0 0 64 64">
+  <path d="M32 54 C14 42 7 31 7 21 C7 13 13 8 20 8 C25 8 29 11 32 16 C35 11 39 8 44 8 C51 8 57 13 57 21 C57 31 50 42 32 54 Z" fill="url(#gCookie)" stroke="#78350f" stroke-width="2.5"/>
+  <circle cx="22" cy="22" r="3" fill="#451a03"/><circle cx="38" cy="20" r="2.8" fill="#451a03"/>
+  <circle cx="32" cy="33" r="3.2" fill="#451a03"/><circle cx="25" cy="36" r="2.4" fill="#451a03"/>
+  <circle cx="43" cy="31" r="2.6" fill="#451a03"/>
+</symbol>
+
+<!-- 小挑戰立體物件 -->
+<symbol id="mooncake" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="25" fill="url(#gMooncake)" stroke="#78350f" stroke-width="2"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="23" y="23" width="18" height="18" rx="3" fill="none" stroke="#fef08a" stroke-width="1.8"/>
+</symbol>
+<symbol id="book" viewBox="0 0 64 64">
+  <rect x="12" y="8" width="40" height="48" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="12" y="8" width="7" height="48" rx="2" fill="#1d4ed8"/>
+  <rect x="16" y="50" width="34" height="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="23" y="16" width="22" height="14" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+</symbol>
+<symbol id="marble" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="24" fill="url(#gMarble)" stroke="#0369a1" stroke-width="1.5"/>
+  <path d="M20 38 Q32 22 44 28 Q34 44 20 38 Z" fill="#38bdf8" opacity=".65"/>
+  <ellipse cx="23" cy="20" rx="8" ry="4.5" fill="#fff" opacity=".85" transform="rotate(-30 23 20)"/>
+</symbol>
+<symbol id="rose" viewBox="0 0 64 64">
+  <path d="M32 34 L32 58" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 46 C40 42 46 44 48 48 C42 52 36 50 32 46Z" fill="url(#gLeaf)"/>
+  <circle cx="32" cy="23" r="16" fill="url(#gRose)" stroke="#881337" stroke-width="1.5"/>
+  <path d="M24 20 Q32 12 40 20 Q36 30 26 26" fill="none" stroke="#fecdd3" stroke-width="2.2" stroke-linecap="round"/>
+</symbol>
+</svg>
+
+<!-- ===== 登入畫面（統一基礎引導模式） ===== -->
+<section id="login">
+  <div class="schoolTag">香海正覺蓮社佛教正慧小學｜三年級數學科課業</div>
+  <h1 style="margin:6px 0 4px;font-size:26px;color:var(--main)">🌟 多啦A夢的數學大冒險：豆沙包篇（除法 3.2）</h1>
+  <p style="margin:0 0 14px;color:#475569;font-weight:700">先在全螢幕 3D 分物區完成分物，再按「下一步」依序填寫橫式、直式和答句，完成 4 題小挑戰換領表揚卡！</p>
+  <h3 style="margin:10px 0 6px;color:var(--dark)">1. 選擇班別：</h3>
+  <div class="pick" id="pickCls"></div>
+  <h3 style="margin:10px 0 6px;color:var(--dark)">2. 選擇學號（1 – 28 號）：</h3>
+  <div class="pick" id="pickNo"></div>
+  <p id="loginTip" style="font-weight:800;color:var(--red);margin:10px 0">請先點選班別和學號！</p>
+  <button class="btn" id="bStart" disabled style="width:100%;max-width:360px;font-size:17px">🚀 開始除法大冒險</button>
+  <div style="margin-top:16px;padding-top:12px;border-top:1.5px dashed #cbd5e1">
+    <button class="btn gray" id="bTeacher1">🔒 老師觀看結果（雲端 Excel 成績後台）</button>
+  </div>
+</section>
+
+<!-- ===== 主程式 ===== -->
+<section id="app" class="hidden">
+  <header class="top">
+    <div class="title">÷ 除法 (3.2) — 多啦A夢的豆沙包大冒險<small>香海正覺蓮社佛教正慧小學｜P.3 數學科課業</small></div>
+    <span class="chip">學生：<span id="who">未選擇</span>　<a href="#" id="bChange" style="color:#fef08a">更改</a></span>
+    <span class="chip" id="prog"></span>
+    <button class="btn warm" id="bGoChallenge">🌟 4題小挑戰 (換領表揚卡)</button>
+    <button class="btn red" id="bSubmit">🏆 交卷結算</button>
+    <button class="btn gray" id="bTeacher2">🔒 老師雲端 Excel</button>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="workArea">
+    <div class="qcard" id="qcard">
+      <div class="qtext">
+        <small><span id="qno"></span> <span id="qModeBadge" class="modeBadge"></span></small>
+        <div id="qtext"></div>
+      </div>
+      <button class="btn warm" id="bKw">🖍️ 圈出關鍵字提示</button>
+      <button class="btn" id="bRead">🔊 粵語讀題</button>
+      <div id="q3SubBar" class="subq-bar hidden"></div>
+    </div>
+
+    <div class="main" id="mainGrid">
+      <div id="sim" class="scene"></div>
+      <div id="ans" class="ansPanel"></div>
+    </div>
+  </div>
+
+  <div id="challengePanel" class="hidden"></div>
+</section>
+
+<div id="modal" class="modalBg hidden"><div class="modal" id="modalBox"></div></div>
+
+<!-- ===== 雲端同步模組 ===== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const GOOGLE_SHEET_ID = "1aN8XDeLJJWfpFkM64v6JgA3dKmH_MWlWOhaxYi6CPIQ";
+const STORAGE_GAS_KEY = "hk_p3_math_div32_gas_url";
+const LS_REC = "p3div32_records";
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'p3-math-division-3-2';
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+let db = null, auth = null, firestoreRecords = [], sheetRecords = [];
+function getGasUrl() { return localStorage.getItem(STORAGE_GAS_KEY) || ""; }
+
+function getCombinedRecords() {
+  const map = new Map();
+  let localList = [];
+  try { localList = JSON.parse(localStorage.getItem(LS_REC) || "[]"); } catch (e) {}
+  [...sheetRecords, ...firestoreRecords, ...localList].forEach((r) => {
+    if (!r) return;
+    const key = `${r.time || ""}_${r.cls || ""}_${r.no || ""}_${r.score}`;
+    if (!map.has(key)) map.set(key, r);
+  });
+  return Array.from(map.values());
+}
+
+async function fetchFromGoogleSheet() {
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json`;
+    const res = await fetch(url);
+    const txt = await res.text();
+    const match = txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+    if (!match) return;
+    const data = JSON.parse(match[1]);
+    if (!data.table || !data.table.rows) return;
+    const parsed = [];
+    data.table.rows.forEach((row) => {
+      const c = row.c;
+      if (!c) return;
+      const time = c[0]?.f || c[0]?.v || "", cls = c[1]?.v || "", no = c[2]?.v || "";
+      if (time === "提交時間" || cls === "班別" || (!cls && !no)) return;
+      const done = c[3]?.v || "5/5", score = Number(c[4]?.v ?? 0), errors = c[6]?.v || "全對";
+      parsed.push({ time: String(time), cls: String(cls), no: String(no).replace("號","").trim(), done: String(done), score, pass: score >= 70, errors: String(errors) });
+    });
+    sheetRecords = parsed;
+  } catch (e) {}
+}
+
+async function initCloud() {
+  fetchFromGoogleSheet();
+  try {
+    if (!firebaseConfig || Object.keys(firebaseConfig).length === 0) return;
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
+    else await signInAnonymously(auth);
+    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'p3_math_division_scores'), (snap) => {
+      firestoreRecords = [];
+      snap.forEach((d) => firestoreRecords.push(d.data()));
+    });
+  } catch (e) {}
+}
+
+async function saveCloudRecord(rec) {
+  try {
+    const all = JSON.parse(localStorage.getItem(LS_REC) || "[]");
+    all.unshift(rec);
+    localStorage.setItem(LS_REC, JSON.stringify(all));
+  } catch (e) {}
+  const gasUrl = getGasUrl();
+  if (gasUrl && gasUrl.startsWith("https://script.google.com/")) {
+    try {
+      await fetch(gasUrl, {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ timeStr: rec.time, className: rec.cls, seatNum: rec.no, expDone: rec.done, score: rec.score, passed: rec.pass, weakPoints: rec.errors, timestampMs: Date.now() })
+      });
+      setTimeout(fetchFromGoogleSheet, 1500);
+    } catch (e) {}
+  }
+  if (db && auth?.currentUser) {
+    try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'p3_math_division_scores'), rec); } catch (e) {}
+  }
+}
+
+initCloud();
+window.getCloudRecords = getCombinedRecords;
+window.saveCloudRecord = saveCloudRecord;
+window.refreshSheetData = fetchFromGoogleSheet;
+</script>
+
+<script>
+const CFG = { PINS: ['wisdom2668', '1234'], PER_Q: 20, PASS: 70 };
+const STORAGE_GAS_KEY = "hk_p3_math_div32_gas_url";
+const LS_REC = "p3div32_records";
+
+/* ================== 5 題主課業題庫（含第 3 題「一題兩問」規格） ================== */
+const QUESTIONS = [
+  {
+    mode:'share',
+    modeName:'⚖️ 等分除（一輪一輪平均派）',
+    total:25, n:3, who:'人', item:'dorayaki', itemName:'豆沙包', unit:'個',
+    packName:'1 盒豆沙包（10 個）', packCls:'bag',
+    receivers:['多啦A夢','大雄','靜香'],
+    supplyName:'🔔 多啦A夢的豆沙包盒',
+    targetTitle:'🍽️ 平均分給多啦A夢、大雄和靜香（3 人餐碟）',
+    scene:'home',
+    text:'多啦A夢舉辦豆沙包派對，他拿出25個豆沙包，打算平均分給自己、大雄和靜香。每人可分得豆沙包多少個？餘下多少個？',
+    keywords:['25個豆沙包','平均分給','自己、大雄和靜香','每人','餘下多少個'],
+    handling:'qr',
+    sentence:['每人可分得豆沙包','個，餘下','個。'],
+    divTip:'除數是「平均分給多少人」：多啦A夢自己、大雄和靜香，共 3 人。',
+    hTip:'題目同時問「每人可分得多少個」和「餘下多少個」，所以要答「商」及「餘數」。',
+    handleMsg:()=>`題目同時問「每人可分得多少個」（商）和「餘下多少個」（餘數），請自己數一數下方碟子和上方剩下的豆沙包，兩個都要答：「商」及「餘數」！`
+  },
+  {
+    mode:'group',
+    subMode:'coinCircle',
+    modeName:'⭕ 包含除（5 個壹圓圈一圈換 1 個豆沙包）',
+    total:41, size:5, item:'coin', itemName:'壹圓硬幣', unit:'元',
+    cWord:'個', verb:'買',
+    supplyName:'👛 大雄的 41 個壹圓硬幣（點選或滑動連選 5 個壹圓圈成一圈）',
+    targetTitle:'🏪 未來百貨公司加購區（每圈滿 5 元動態出現 1 個豆沙包）',
+    scene:'shop',
+    text:'大雄看到多啦A夢吃得不夠喉，決定去未來百貨公司加購。每個「豆沙包」售5元，大雄摸摸口袋，發現自己只有41元零用錢。他最多可買豆沙包多少個？',
+    keywords:['售5元','41元','最多可買'],
+    handling:'q',
+    sentence:['他最多可買豆沙包','個。'],
+    divTip:'除數是「每個豆沙包售多少元」（5 元）。',
+    hTip:'餘下的零用錢不夠 5 元買 1 個豆沙包，所以只要「商」。',
+    leftMsg:(l,d)=>`餘下的錢不夠 ${d} 元，買不到 1 個豆沙包，不計算`,
+    handleMsg:(qt,r,d)=>`上方餘下的錢不夠 ${d} 元，買不到 1 個豆沙包，所以不計算。請自己數一數下方買了多少個豆沙包：只要「商」。`
+  },
+  {
+    mode:'group',
+    subMode:'customBoxes',
+    isTwoSubQ: true,
+    modeName:'⭕ 包含除（先分物，後切換「問題一 / 問題二」對比）',
+    total:33, size:6, item:'dorayaki', itemName:'豆沙包', unit:'個',
+    cWord:'個', verb:'放滿',
+    supplyName:'🔔 剩下的 33 個豆沙包（點選豆沙包放入下方百寶保鮮盒）',
+    targetTitle:'📦 百寶保鮮盒區（每盒放半打 6 個，裝滿後按「➕ 新增保鮮盒」）',
+    scene:'kitchen',
+    stemText:'派對結束後，多啦A夢要把剩下的33個豆沙包好好收藏起來，以免被老鼠偷吃。如果每個百寶保鮮盒可以放「半打」豆沙包，',
+    subQs:{
+      1:{
+        label:'📌 問題一',
+        qTail:'他最多可以放滿保鮮盒多少個？',
+        keywords:['半打','33個','最多可以放滿','多少個'],
+        handling:'q',
+        sentence:['他最多可以放滿保鮮盒','個。'],
+        hTip:'題目問「最多可以放滿多少個」，餘下的豆沙包不夠放滿 1 個保鮮盒，所以不計算：只要「商」。',
+        leftMsg:()=>`餘下的豆沙包不夠放滿 1 個保鮮盒，所以不計算`,
+        handleMsg:()=>`【問題一】只計算已經放滿半打（6 個）的保鮮盒！上方餘下的豆沙包不夠放滿 1 盒，所以不計算。請自己數一數下方已放滿多少個保鮮盒！`
+      },
+      2:{
+        label:'📌 問題二',
+        qTail:'他最少要保鮮盒多少個，才可擺放所有的豆沙包？',
+        keywords:['半打','33個','最少要保鮮盒多少個','所有的豆沙包'],
+        handling:'q1',
+        sentence:['他最少要保鮮盒','個，才可擺放所有的豆沙包。'],
+        hTip:'題目要求擺放「所有的豆沙包」，餘下的豆沙包也要多加 1 個保鮮盒才不會被老鼠偷吃：「商」+1。',
+        leftMsg:()=>`已把餘下的豆沙包放進新增的保鮮盒內！`,
+        handleMsg:()=>`【問題二】要擺放「所有的豆沙包」，不可以留在外面給老鼠偷吃！所以要多用 1 個保鮮盒（這就是「商」+1）。請自己數一數下方合共用了多少個保鮮盒！`
+      }
+    },
+    divTip:'半打 ＝ 6 個，所以除數是 6。'
+  },
+  {
+    mode:'share',
+    modeName:'⚖️ 等分除（平均放入 8 個真實編織籃子）',
+    total:69, n:8, who:'個籃子', item:'glowstick', itemName:'螢光棒', unit:'支',
+    packName:'1 束螢光棒（10 支）', packCls:'tube',
+    receivers:[1,2,3,4,5,6,7,8].map(i=>'籃子 '+i),
+    supplyName:'🎤 胖虎演唱會螢光棒箱',
+    targetTitle:'🧺 平均放在 8 個籃子中（大雄把剩餘的塞進籃子 1）',
+    scene:'gym',
+    text:'胖虎在空地舉辦個人演唱會，準備了69支螢光棒。他將螢光棒平均放在8個籃子中，然後逼大雄把剩餘的螢光棒全部塞進其中一個籃子內。大雄最後處理的這個籃子，共有螢光棒多少支？',
+    keywords:['69支螢光棒','平均放在8個籃子中','剩餘的螢光棒','其中一個籃子','共有'],
+    handling:'qr+',
+    sentence:['大雄最後處理的這個籃子，共有螢光棒','支。'],
+    divTip:'除數是「平均放在多少個籃子」（8 個）。',
+    hTip:'大雄把剩餘的螢光棒全部塞進其中一個籃子，所以這個籃子共有「商」+「餘數」支。',
+    leftMsg:()=>`剩餘的螢光棒已全部塞進籃子 1`,
+    handleMsg:()=>`剩餘的螢光棒已放進「籃子 1」，請自己數一數「籃子 1」現在共有多少支螢光棒！這就是「商」+「餘數」。`
+  },
+  {
+    mode:'group',
+    subMode:'customBoxes',
+    modeName:'⭕ 包含除（每 7 塊放入愛心禮物袋，自行新增禮物袋）',
+    total:60, size:7, item:'cookie', itemName:'愛心曲奇餅', unit:'塊',
+    cWord:'袋', verb:'包裝',
+    supplyName:'🍪 靜香烤好的 60 塊愛心曲奇餅（點選飛入下方禮物袋）',
+    targetTitle:'🎀 愛心禮物袋區（每袋 7 塊，裝滿後按「➕ 新增禮物袋」）',
+    scene:'fruit',
+    text:'靜香親手烤了60塊愛心曲奇餅，她想將曲奇餅每7塊包裝成一袋送給大家。為了讓每一袋的數量都一樣多，她尚欠曲奇餅多少塊，才能把最後一袋也湊滿？',
+    keywords:['60塊','每7塊包裝成一袋','尚欠曲奇餅多少塊','湊滿'],
+    handling:'dr',
+    sentence:['她尚欠曲奇餅','塊，才能把最後一袋也湊滿。'],
+    divTip:'除數是「每袋包裝多少塊」（7 塊）。',
+    hTip:'最後一袋只有「餘數」塊曲奇餅，還欠「除數」-「餘數」塊才能把最後一袋湊滿。',
+    leftMsg:()=>`請看最後一袋的紅色虛線空位，數一數還欠多少塊才湊滿 1 袋？`,
+    handleMsg:()=>`請觀察最後一袋的紅色虛線空位，自己數一數還欠多少塊愛心曲奇餅才湊滿一袋！這就是「除數」-「餘數」。`
+  }
+];
+
+/* ================== 4 題課後小挑戰 ================== */
+const CHALLENGE_QS = [
+  {
+    id:'c1', title:'挑戰第 1 題：中秋節裝月餅',
+    text:'餅店有月餅 30 個，每 4 個裝成一盒，要把所有月餅裝好，最少需要紙盒多少個？',
+    keywords:['每 4 個裝成一盒','所有月餅','最少需要紙盒多少個'],
+    total:30, div:4, qt:7, rem:2, item:'mooncake', itemName:'月餅', containerName:'個紙盒',
+    handling:'q1', ans:8, unit:'個',
+    progressiveHints:[
+      '🌱 <b>第一層（審題關鍵）</b>：題目已經幫你圈出「<b>所有月餅</b>」！想一想：裝滿一盒盒之後，剩下的月餅可以丟掉不管嗎？',
+      '🌿 <b>第二層（觀察分物模擬）</b>：請看下方模擬器，30 個月餅每 4 個裝一盒，裝滿了 <b>7 個紙盒</b>，還剩下 <b>2 個月餅</b>。試試點擊「<b>➕ 拿 1 個新容器裝起餘數</b>」，數數共有幾個盒？',
+      '🌳 <b>第三層（算式鷹架）</b>：裝滿的有 <b>7</b> 盒，剩下的月餅也要多加 <b>1</b> 個紙盒：<code>7 ＋ 1 ＝ ？</code>（個）'
+    ],
+    wrongDiag:{
+      7:'🤔 你填了 <b>7</b> 個紙盒（這只是裝滿的「商」）。如果只用 7 個紙盒，餘下嗰 2 個月餅點算呀？題目話要裝起「<b>所有</b>」月餅喎！',
+      9:'🤔 你填了 <b>9</b> 個紙盒，是不是把「商 (7) ＋ 餘數 (2)」加起來了？餘下的 2 個月餅只需裝入 <b>1 個</b>新紙盒就夠啦！',
+      2:'🤔 <b>2</b> 是餘下的月餅數量，題目問的是「最少需要<b>紙盒</b>多少個」喔！'
+    }
+  },
+  {
+    id:'c2', title:'挑戰第 2 題：買圖書',
+    text:'每本故事書售 9 元，小華有 50 元，他最多可買故事書多少本？',
+    keywords:['每本故事書售 9 元','50 元','最多可買故事書多少本'],
+    total:50, div:9, qt:5, rem:5, item:'book', itemName:'元', containerName:'本故事書',
+    handling:'q', ans:5, unit:'本',
+    progressiveHints:[
+      '🌱 <b>第一層（審題關鍵）</b>：留意圈出的「<b>每本售 9 元</b>」和「<b>最多可買多少本</b>」。剩下的錢夠不夠 9 元再買多 1 本？',
+      '🌿 <b>第二層（觀察分物模擬）</b>：在下方模擬器中，每 9 元買 1 本，買了 <b>5 本</b>（用去 45 元），還剩下 <b>5 元</b>。5 元夠唔夠買 1 本 9 元嘅書呢？',
+      '🌳 <b>第三層（算式鷹架）</b>：剩下的 5 元不夠買 1 本書，所以不能加 1，最多只可以買「商」的數量，即係幾多本？'
+    ],
+    wrongDiag:{
+      6:'🤔 你填了 <b>6</b> 本。買 5 本用了 45 元，只剩下 <b>5 元</b>，但每本書要 <b>9 元</b>，5 元唔夠錢買第 6 本書㗎！',
+      10:'🤔 你填了 <b>10</b> 本，是不是把「5 本 ＋ 餘下 5 元」加起來了？餘下的 5 元不夠買書喔！',
+      45:'🤔 <b>45</b> 元是買 5 本書用去的錢，題目問的是最多可買多少「<b>本</b>」故事書喔！'
+    }
+  },
+  {
+    id:'c3', title:'挑戰第 3 題：放波子',
+    text:'有波子 45 粒，平均放進 6 個袋子裏，把剩下的波子全部放進其中一個袋子，這個袋子共有波子多少粒？',
+    keywords:['平均放進 6 個袋子','剩下的波子全部放進其中一個袋子','這個袋子共有波子多少粒'],
+    total:45, div:6, qt:7, rem:3, item:'marble', itemName:'波子', containerName:'號袋',
+    handling:'qr+', ans:10, unit:'粒',
+    progressiveHints:[
+      '🌱 <b>第一層（審題關鍵）</b>：留意「<b>把剩下的波子全部放進其中一個袋子</b>」，最後問「<b>這個袋子共有波子多少粒</b>」。',
+      '🌿 <b>第二層（觀察分物模擬）</b>：每個袋原本分得 <b>7 粒</b>，還剩下 <b>3 粒</b>。點擊「<b>📥 把餘數放進第 1 個容器內</b>」，數數第 1 號袋有幾多粒？',
+      '🌳 <b>第三層（算式鷹架）</b>：第 1 號袋原本有 <b>7</b> 粒（商），再放進剩下的 <b>3</b> 粒（餘數）：<code>7 ＋ 3 ＝ ？</code>（粒）'
+    ],
+    wrongDiag:{
+      7:'🤔 你填了 <b>7</b> 粒，別忘了題目說「<b>把剩下的 3 粒波子全部放進其中一個袋子</b>」喔！',
+      8:'🤔 你填了 <b>8</b> 粒（是不是算了 7 ＋ 1？）。題目是把「剩下的<b>全部 3 粒</b>波子」都放進那個袋子裏！',
+      3:'🤔 <b>3</b> 粒只是剩下的波子（餘數），還要加上那個袋子原本分得的 <b>7</b> 粒呀！'
+    }
+  },
+  {
+    id:'c4', title:'挑戰第 4 題：包裝玫瑰花',
+    text:'花店有玫瑰花 54 枝，每 8 枝紮成一束，要把所有玫瑰花紮成花束出售，尚欠玫瑰花多少枝？',
+    keywords:['每 8 枝紮成一束','所有玫瑰花','尚欠玫瑰花多少枝'],
+    total:54, div:8, qt:6, rem:6, item:'rose', itemName:'玫瑰花', containerName:'束',
+    handling:'dr', ans:2, unit:'枝',
+    progressiveHints:[
+      '🌱 <b>第一層（審題關鍵）</b>：留意「<b>每 8 枝紮成一束</b>」和「<b>尚欠玫瑰花多少枝</b>」。最後剩下的玫瑰花還差幾枝才湊夠 8 枝？',
+      '🌿 <b>第二層（觀察分物模擬）</b>：54 枝花每 8 枝紮一束，紮好 6 束後剩下 <b>6 枝</b>。點擊「<b>🔍 數數最後一份還欠多少才滿</b>」，數數虛線空位有幾個？',
+      '🌳 <b>第三層（算式鷹架）</b>：每束需要 <b>8</b> 枝（除數），已有剩下的 <b>6</b> 枝（餘數），尚欠：<code>8 － 6 ＝ ？</code>（枝）'
+    ],
+    wrongDiag:{
+      6:'🤔 你填了 <b>6</b> 枝，這是最後剩下的花，但題目問的是「<b>尚欠</b>多少枝才湊夠 8 枝一束」喔！已有 6 枝，還差幾枝？',
+      7:'🤔 你填了 <b>7</b>（這是總束數 6 ＋ 1），題目問的是最後一束「<b>尚欠玫瑰花多少枝</b>」喔！',
+      12:'🤔 你填了 <b>12</b>，每束只要 8 枝，現在最後一束已經有 6 枝，還欠幾枝才滿 8 枝呢？'
+    }
+  }
+];
+
+const H_OPTS = [
+  ['qr','「商」及「餘數」'],
+  ['q','只要「商」'],
+  ['q1','「商」+1'],
+  ['qr+','「商」+「餘數」'],
+  ['dr','「除數」-「餘數」']
+];
+
+/* ================== 狀態管理（全系統統一使用基礎引導模式） ================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const NQ = QUESTIONS.length;
+
+const S = {
+  cls: null, no: null, cur: 0, inChallenge: false,
+  q3Sub: null, // 第 3 題子問題：null (初始純情境) | 1 (問題一) | 2 (問題二)
+  kw: false, showTimes: true, activeLinkField: null,
+  sims: [],
+  ans: { '0':{}, '1':{}, '2_1':{}, '2_2':{}, '3':{}, '4':{} },
+  res: { '0':null, '1':null, '2_1':null, '2_2':null, '3':null, '4':null },
+  chAns: {}, chSim: {}, chPraiseUnlocked: false
+};
+let busy = false, autoRunning = false, FLY = 460, isCoinSwiping = false;
+
+/* 取得當前題目（第 3 題自動合併當前所選子問題的屬性） */
+function cq() {
+  const base = QUESTIONS[S.cur];
+  if (!base.isTwoSubQ) return base;
+  const subKey = S.q3Sub || 1;
+  const sub = base.subQs[subKey];
+  return {
+    ...base,
+    text: S.q3Sub ? (base.stemText + sub.qTail) : base.stemText,
+    keywords: sub.keywords,
+    handling: sub.handling,
+    sentence: sub.sentence,
+    hTip: sub.hTip,
+    leftMsg: sub.leftMsg,
+    handleMsg: sub.handleMsg
+  };
+}
+function ansKey() {
+  if (S.cur === 2) return '2_' + (S.q3Sub || 1);
+  return String(S.cur);
+}
+function curAns() { return S.ans[ansKey()]; }
+function curRes() { return S.res[ansKey()]; }
+function setCurRes(val) { S.res[ansKey()] = val; }
+
+function qResSummary(i) {
+  if (i !== 2) return S.res[String(i)];
+  const r1 = S.res['2_1'], r2 = S.res['2_2'];
+  if (r1 && r1.score === CFG.PER_Q && r2 && r2.score === CFG.PER_Q) return r1;
+  if (r1 && r1.score === CFG.PER_Q) return { score: CFG.PER_Q, partialSub: true, errs: r1.errs };
+  if (r2 && r2.score === CFG.PER_Q) return { score: CFG.PER_Q, partialSub: true, errs: r2.errs };
+  return r1 || r2 || null;
+}
+
+const D = q => q.mode === 'share' ? q.n : q.size;
+const QT = q => Math.floor(q.total / D(q));
+const RM = q => q.total % D(q);
+function finalAns(q) {
+  const qt = QT(q), r = RM(q), d = D(q);
+  return { qr:[qt,r], q:[qt], q1:[qt+1], 'qr+':[qt+r], dr:[d-r] }[q.handling];
+}
+const cs = () => S.sims[S.cur];
+const remain = s => s.rods * 10 + s.loose;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width/2, y: r.top + r.height/2 }; };
+
+function startTip(q) {
+  if (q.subMode === 'coinCircle') return `👆 請在上方點選或滑動連選 5 個「壹圓硬幣」（或按下方「⭕ 5元圈一圈」），每圈滿 5 元下方就會出現 1 個豆沙包！`;
+  if (q.subMode === 'customBoxes') return `👆 點選上方${q.itemName}飛入下方容器！裝滿後請按分物區內的「➕ 新增」按鈕繼續裝！`;
+  return `👆 點擊上方「${q.packName}」拆開成 10 個一（💥爆裂飛散），再點選物品沿 3D 拋物線飛入下方容器！`;
+}
+
+function newSim(q) {
+  const isAllOnes = q.subMode === 'coinCircle' || q.subMode === 'customBoxes';
+  return {
+    rods: isAllOnes ? 0 : Math.floor(q.total / 10),
+    loose: isAllOnes ? q.total : (q.total % 10),
+    given: q.mode === 'share' ? Array(q.n).fill(0) : (q.subMode === 'customBoxes' ? [0] : []),
+    selectedCoins: 0, done: false, left: 0, handled: false,
+    step3Unlocked: { 'default': false, '1': false, '2': false },
+    simShrinked: false,
+    last: null, newRod: false, burstFrom: null, burstN: 0, flyFrom: null, allPop: false, celebrate: false,
+    msg: startTip(q)
+  };
+}
+
+QUESTIONS.forEach((q, i) => { S.sims[i] = newSim(q); });
+CHALLENGE_QS.forEach((cqItem) => {
+  S.chAns[cqItem.id] = { h: null, val: '', checked: false, ok: false, hOk: false, vOk: false, attempts: 0, hintLv: 0, kwOn: false, show99: false, diagMsg: '' };
+  S.chSim[cqItem.id] = { step: 0, chosenAction: null };
+});
+
+/* ===== 放大圖案產生器（豆沙包.png & 1元.jfif 優先載入，附高清 SVG 備援） ===== */
+function obj(id, cls='', size) {
+  const sAttr = size ? ` style="--s:${size}px"` : '';
+  if (id === 'dorayaki') {
+    return `<span class="o ${cls}"${sAttr}><img src="豆沙包.png" alt="豆沙包" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg viewBox="0 0 64 64" style="display:none"><use href="#dorayaki"/></svg></span>`;
+  }
+  if (id === 'coin') {
+    return `<span class="o ${cls}"${sAttr}><img class="coin-img" src="1元.jfif" alt="壹圓" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg viewBox="0 0 64 64" style="display:none"><use href="#coin"/></svg></span>`;
+  }
+  return `<span class="o ${cls}"${sAttr}><svg viewBox="0 0 64 64"><use href="#${id}"/></svg></span>`;
+}
+function objs(n, id, popLast, size, cls='') {
+  let h = '';
+  for (let i = 0; i < n; i++) h += obj(id, cls + (popLast && i === n - 1 ? ' pop' : ''), size);
+  return h;
+}
+function packHTML(q, isNew) {
+  return `<div class="pack${isNew ? ' newPack' : ''}"><div class="tube ${q.packCls}">${objs(10, q.item, false, 24)}</div>
+    <small>🔟 ${q.packName}</small><b>👆 點我拆開</b></div>`;
+}
+
+function speak(t) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g, ''));
+  u.lang = 'zh-HK'; u.rate = 0.92;
+  speechSynthesis.speak(u);
+}
+function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function setMsg(t) { cs().msg = t; const m = $('#msg'); if (m) m.innerHTML = t; }
+
+/* 3D 視覺粒子特效（無音效） */
+function fx(x, y, txt, kf, opt) {
+  const d = document.createElement('div'); d.className = 'fx'; d.textContent = txt;
+  d.style.left = x - 14 + 'px'; d.style.top = y - 14 + 'px';
+  document.body.appendChild(d); d.animate(kf, opt).onfinish = () => d.remove();
+}
+function sparkle(x, y) {
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI * 2 * i / 6, r = 28 + Math.random() * 16;
+    fx(x, y, i % 2 ? '✨' : '⭐', [
+      { transform: 'scale(.2)', opacity: 1 },
+      { transform: `translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1) rotate(180deg)`, opacity: 0 }
+    ], { duration: 500, easing: 'ease-out' });
+  }
+}
+function boom(p) {
+  if (!p) return;
+  fx(p.x, p.y, '💥', [{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.8)', opacity: .9, offset: .4 }, { transform: 'scale(3.6)', opacity: 0 }], { duration: 540 });
+}
+function starBurst(p) {
+  if (!p) return;
+  const e = ['⭐','🌟','✨','🎉'];
+  for (let i = 0; i < 14; i++) {
+    const a = Math.PI * 2 * i / 14, r = 90 + Math.random() * 70;
+    fx(p.x, p.y, e[i % 4], [
+      { transform: 'perspective(500px) translateZ(0) scale(.3)', opacity: 1 },
+      { transform: `perspective(500px) translate3d(${Math.cos(a)*r}px,${Math.sin(a)*r}px,110px) rotateY(360deg) scale(1.3)`, opacity: 0 }
+    ], { duration: 920, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+}
+
+/* ================== 登入與頂部導航 ================== */
+['3A','3B','3C','3D','3E'].forEach(c => {
+  const b = document.createElement('button'); b.textContent = c;
+  b.onclick = () => { S.cls = c; $$('#pickCls button').forEach(x => x.classList.toggle('on', x === b)); loginCheck(); };
+  $('#pickCls').appendChild(b);
+});
+for (let i = 1; i <= 28; i++) {
+  const b = document.createElement('button'); b.textContent = i;
+  b.onclick = () => { S.no = i; $$('#pickNo button').forEach(x => x.classList.toggle('on', x === b)); loginCheck(); };
+  $('#pickNo').appendChild(b);
+}
+function loginCheck() {
+  const ok = S.cls && S.no;
+  $('#bStart').disabled = !ok;
+  $('#loginTip').textContent = ok ? `已選擇：${S.cls} 班 ${S.no} 號，準備好就開始吧！` : '請先點選班別和學號！';
+}
+$('#bStart').onclick = () => {
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#who').textContent = `${S.cls} 班 ${S.no} 號`;
+  renderAll();
+};
+$('#bChange').onclick = e => { e.preventDefault(); $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); };
+$('#bKw').onclick = () => { S.kw = !S.kw; renderQ(); };
+$('#bRead').onclick = () => speak(cq().text);
+$('#bGoChallenge').onclick = () => showChallengeView();
+$('#bSubmit').onclick = submit;
+$('#bTeacher1').onclick = teacherLogin;
+$('#bTeacher2').onclick = teacherLogin;
+
+const star = r => !r ? '' : r.score === CFG.PER_Q ? '⭐' : '🟡';
+
+function renderAll() {
+  renderProgress();
+  renderTabs();
+  if (S.inChallenge) {
+    $('#workArea').classList.add('hidden');
+    $('#challengePanel').classList.remove('hidden');
+    renderChallengePanel();
+  } else {
+    $('#workArea').classList.remove('hidden');
+    $('#challengePanel').classList.add('hidden');
+    renderQ();
+    renderSim();
+    renderAns();
+  }
+}
+
+function go(i) {
+  if (busy || autoRunning) return;
+  S.inChallenge = false;
+  S.cur = i;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showChallengeView() {
+  if (busy || autoRunning) return;
+  S.inChallenge = true;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderProgress() {
+  let done = 0;
+  let icons = '';
+  for (let i = 0; i < NQ; i++) {
+    const r = qResSummary(i);
+    if (r && r.score === CFG.PER_Q) done++;
+    icons += `<span title="第${i+1}題" onclick="go(${i})">${star(r) || '⚪'}</span>`;
+  }
+  $('#prog').innerHTML = `課業進度：${done} / ${NQ} 題　` + icons;
+}
+
+function renderTabs() {
+  let h = QUESTIONS.map((q, i) =>
+    `<button class="tab ${!S.inChallenge && i === S.cur ? 'on' : ''}" onclick="go(${i})">${obj(q.item, '', 28)} 第 ${i+1} 題 ${star(qResSummary(i))}</button>`
+  ).join('');
+  h += `<button class="tab challenge-tab ${S.inChallenge ? 'on' : ''}" onclick="showChallengeView()">🏆 4題小挑戰 ${S.chPraiseUnlocked ? '🎖️' : ''}</button>`;
+  $('#tabs').innerHTML = h;
+}
+
+/* ===== 第 3 題「問題一 / 問題二」切換邏輯（聯動 3D 分物情景 + 獨立作答記錄） ===== */
+function selectQ3Sub(subNum, openAnsPanel = false) {
+  if (busy || autoRunning) return;
+  S.q3Sub = subNum;
+  const q = cq(), s = S.sims[2];
+  if (s.done) {
+    if (subNum === 1) {
+      // 問題一（只要「商」）：收起第 6 個保鮮盒，把餘下的 3 個豆沙包退回上方待分區
+      s.given = Array(QT(q)).fill(q.size);
+      s.left = RM(q);
+      s.handled = false;
+      s.msg = `📌 已切換至【問題一】：只計算已放滿半打（6 個）的保鮮盒！請觀察下方放滿了多少個盒，以及上方餘下的豆沙包。`;
+    } else if (subNum === 2) {
+      // 問題二（「商」+1）：自動呈現全部收藏情景，動態新增第 6 個保鮮盒並裝入餘下的 3 個豆沙包
+      s.given = [...Array(QT(q)).fill(q.size), RM(q)];
+      s.left = RM(q);
+      s.handled = true;
+      s.last = QT(q);
+      s.msg = `📌 已切換至【問題二】：為了擺放「所有的豆沙包」，已多拿 1 個保鮮盒裝起餘下的豆沙包！請數一數下方合共用了多少個保鮮盒！`;
+    }
+    if (openAnsPanel) s.simShrinked = true;
+  }
+  renderQ();
+  renderSim();
+  renderAns();
+}
+
+function renderQ() {
+  const q = cq(), base = QUESTIONS[S.cur];
+  let t = q.text;
+  if (S.kw) q.keywords.forEach(k => t = t.split(k).join(`<mark>${k}</mark>`));
+
+  $('#qno').textContent = `第 ${S.cur + 1} 題（共 ${NQ} 題課業）`;
+  const badge = $('#qModeBadge');
+  badge.textContent = q.modeName;
+  badge.className = 'modeBadge ' + (q.mode === 'share' ? 'share' : 'group');
+
+  if (base.isTwoSubQ) {
+    const subBar = $('#q3SubBar');
+    subBar.classList.remove('hidden');
+    if (!S.q3Sub) {
+      t = `${base.stemText} <span style="display:inline-block;background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;border-radius:8px;padding:1px 10px;font-size:15px">👉 請先完成下方分物，再由老師點選「📌 問題一」或「📌 問題二」</span>`;
+    } else {
+      const subObj = base.subQs[S.q3Sub];
+      let tail = subObj.qTail;
+      if (S.kw) subObj.keywords.forEach(k => tail = tail.split(k).join(`<mark>${k}</mark>`));
+      let stem = base.stemText;
+      if (S.kw) subObj.keywords.forEach(k => stem = stem.split(k).join(`<mark>${k}</mark>`));
+      t = `${stem}<span style="color:${S.q3Sub === 1 ? '#1d4ed8' : '#b45309'};text-decoration:underline;text-underline-offset:4px">${tail}</span>`;
+    }
+    const r1Ok = S.res['2_1']?.score === CFG.PER_Q ? ' ✅' : '';
+    const r2Ok = S.res['2_2']?.score === CFG.PER_Q ? ' ✅' : '';
+    subBar.innerHTML = `
+      <span style="font-size:14.5px;font-weight:900;color:#1e293b">👩‍🏫 課堂切換提問：</span>
+      <button type="button" class="subq-btn ${S.q3Sub === 1 ? 'active-1' : ''}" onclick="selectQ3Sub(1)">📌 問題一${r1Ok}</button>
+      <button type="button" class="subq-btn ${S.q3Sub === 2 ? 'active-2' : ''}" onclick="selectQ3Sub(2)">📌 問題二${r2Ok}</button>
+      ${S.q3Sub ? `<button type="button" class="btn gray" style="padding:5px 12px;min-height:34px;font-size:13px" onclick="S.q3Sub=null;renderQ();renderSim();renderAns()">🙈 隱藏問題（純分物）</button>` : ''}
+    `;
+  } else {
+    $('#q3SubBar').classList.add('hidden');
+  }
+
+  $('#qtext').innerHTML = t;
+  $('#bKw').classList.toggle('on', S.kw);
+}
+
+/* ================== 左欄：華麗 3D 分物情境渲染 ================== */
+function updateLayoutMode() {
+  const s = cs(), base = QUESTIONS[S.cur];
+  const mainEl = $('#mainGrid'), ansEl = $('#ans');
+  if (!mainEl || !ansEl) return;
+  // 基礎引導模式：未按「下一步」前，或第 3 題尚未選擇「問題一／問題二」時，全螢幕專注分物
+  const isFullSim = !s.simShrinked || (base.isTwoSubQ && !S.q3Sub);
+  mainEl.classList.toggle('full-sim-mode', isFullSim);
+  ansEl.classList.toggle('hidden', isFullSim);
+}
+
+function liveHTML(q, s) {
+  const rem = remain(s);
+  if (s.done) {
+    if (q.isTwoSubQ && !S.q3Sub) {
+      return `✨ 分物完成！請老師或同學點擊上方「📌 問題一」或「📌 問題二」，觀察不同情境下如何處理剩下的豆沙包！`;
+    }
+    return `✨ 分物完成！請自己數一數下方每份分得多少、上方還剩下多少，然後填寫算式和答句！`;
+  }
+  if (q.mode === 'share') {
+    const min = Math.min(...s.given), allEq = s.given.every(v => v === min);
+    if (allEq && min === 0) return `每輪每${q.who}分 1 ${q.unit}，一輪共分出 ${q.n} ${q.unit}`;
+    if (allEq) return `已分 ${min} 輪：${q.n} × ${min} ＝ ${q.n * min} ${q.unit}，上方還剩 ${rem} ${q.unit}`;
+    return `第 ${min + 1} 輪分配中……請先分給數量較少的${q.who}`;
+  }
+  if (q.subMode === 'coinCircle') {
+    const f = s.given.length;
+    return f ? `已圈出 ${f} 圈（每圈 5 元）：買得 <b>${f}</b> 個豆沙包，上方還剩 ${rem} 元`
+             : `請在上方點選 5 個壹圓硬幣圈成一圈（已選 ${s.selectedCoins} / 5 個）`;
+  }
+  const f = s.given.filter(c => c === q.size).length;
+  return f ? `已放滿 ${f} ${q.cWord}：${q.size} × ${f} ＝ ${q.size * f} ${q.unit}，上方還剩 ${rem} ${q.unit}`
+           : `每${q.cWord}裝滿 ${q.size} ${q.unit}，裝滿後按「➕ 新增」繼續裝`;
+}
+
+function renderSim() {
+  updateLayoutMode();
+  const q = cq(), s = cs(), rem = remain(s), share = q.mode === 'share', u = D(q), nd = !s.done;
+  const lf = S.activeLinkField;
+  const box = $('#sim');
+  box.className = 'scene ' + q.scene;
+
+  let linkBannerHTML = '';
+  if (lf === 'q') linkBannerHTML = `<div class="link-banner">🔗 算式連動提示：【商】代表「${share ? `每${q.who}平均分得多少${q.unit}` : `共可${q.verb}滿多少${q.cWord}`}」（請看下方閃爍黃框！）</div>`;
+  else if (lf === 'p') linkBannerHTML = `<div class="link-banner">🔗 算式連動提示：【乘積（除數 × 商）】代表「已經分出去的物品總數」！</div>`;
+  else if (lf === 'r') linkBannerHTML = `<div class="link-banner">🔗 算式連動提示：【餘數】代表「不夠再分完一輪/一份，留在上方待分區剩下的物品」（請看上方閃爍黃框！）</div>`;
+
+  const isRemInSupply = s.done && s.left > 0;
+  let supplyTagHtml = '';
+  if (nd) {
+    supplyTagHtml = `<span class="tag">還有 ${rem} ${q.unit}</span>`;
+    if (q.subMode === 'coinCircle') {
+      supplyTagHtml += `<span class="swipe-badge">✋ 已選 ${s.selectedCoins} / 5 元 ${s.selectedCoins === 4 ? '（再點 1 個即買 1 個豆沙包！）' : ''}</span>`;
+    }
+  } else if (s.left === 0) {
+    supplyTagHtml = `<span class="tag" style="color:var(--green)">剛好分完</span>`;
+  } else if (s.handled && q.handling !== 'qr' && q.handling !== 'q') {
+    supplyTagHtml = `<span class="tag" style="color:var(--green)">已處理餘下的物品 ✓</span>`;
+  } else {
+    supplyTagHtml = `<span class="tag" style="background:#fff1f2;border-color:var(--red)">請觀察上方剩下的物品</span>`;
+  }
+
+  let h = `${linkBannerHTML}<div class="zoneHeader">
+    <div class="zoneTitle">${q.supplyName} ${supplyTagHtml}</div>
+  </div>
+  <div class="supply ${isRemInSupply && (!s.handled || q.handling==='qr' || q.handling==='q') ? 'rem-mode' : ''} ${lf==='r' ? 'link-glow' : ''}" id="supply">`;
+
+  if (q.subMode === 'coinCircle') {
+    const numC = s.given.length;
+    for (let c = 0; c < numC; c++) {
+      h += `<div class="coin-group-ring">${objs(5, 'coin', false, 36)}<small>第${c+1}圈($5)</small></div>`;
+    }
+    if (nd) {
+      for (let i = 0; i < s.loose; i++) {
+        const isSel = i < s.selectedCoins;
+        h += obj('coin', 'item coin-unit' + (isSel ? ' coin-sel' : ''), 48);
+      }
+    } else if (s.left > 0) {
+      h += objs(s.left, 'coin', false, 54, 'rem-item');
+      if (s.handled && q.handling === 'q') h += `<span class="muted">（${q.leftMsg(s.left, u)}）</span>`;
+    }
+  } else {
+    if (nd) {
+      for (let i = 0; i < s.rods; i++) h += packHTML(q, s.newRod && i === s.rods - 1);
+      for (let i = 0; i < s.loose; i++) h += obj(q.item, 'item' + (i >= s.loose - s.burstN ? ' new' : ''), 50);
+    } else if (s.left > 0) {
+      if (s.handled && (q.handling === 'q1' || q.handling === 'qr+' || q.handling === 'dr')) {
+        h += `<span class="muted">✨ ${q.leftMsg(s.left, u)}</span>`;
+      } else {
+        h += objs(s.left, q.item, false, 56, 'rem-item');
+      }
+    } else {
+      h += `<span class="muted">分物完成 🎉</span>`;
+    }
+  }
+  h += `</div>`;
+
+  // 分物目標區標題列
+  const boxLabel = q.item === 'dorayaki' ? '保鮮盒' : '禮物袋';
+  h += `<div class="zoneHeader">
+    <div class="zoneTitle">${q.targetTitle}</div>
+    ${q.subMode === 'customBoxes' ? `
+      <div style="display:flex;gap:6px">
+        <button class="btn green" id="bAddBoxTop" style="padding:5px 12px;min-height:34px;font-size:14px">➕ 新增${boxLabel}</button>
+        <button class="btn gray" id="bSubBoxTop" style="padding:5px 12px;min-height:34px;font-size:14px" ${s.given.length > 1 && s.given[s.given.length-1] === 0 ? '' : 'disabled'}>➖ 減少</button>
+      </div>` : ''}
+  </div>`;
+
+  if (share && q.item === 'dorayaki') {
+    // 第 1 題：多啦A夢、大雄、靜香 3 人餐碟
+    const min = Math.min(...s.given), allEq = s.given.every(v => v === min);
+    h += `<div class="targets" id="targets">`;
+    q.receivers.forEach((nm, i) => {
+      const c = s.given[i], wait = nd && !allEq && c === min;
+      const glowCls = (lf === 'q' && i === 0) || lf === 'p' ? ' link-glow' : '';
+      h += `<div class="target kid${wait ? ' cur' : ''}${glowCls}" data-idx="${i}">
+        <div class="nm">${nm}</div>
+        <div class="plate">${objs(c, q.item, s.last === i, 40)}</div>
+        <div class="cnt">${c} ${q.unit}</div>
+      </div>`;
+    });
+    h += `</div>`;
+  } else if (share && q.item === 'glowstick') {
+    // 第 4 題：胖虎演唱會 8 個編織籃子
+    const min = Math.min(...s.given), allEq = s.given.every(v => v === min), bonus = s.handled && q.handling === 'qr+';
+    h += `<div class="targets" id="targets">`;
+    q.receivers.forEach((nm, i) => {
+      const c = s.given[i], wait = nd && !allEq && c === min, b = bonus && i === 0;
+      const glowCls = (lf === 'q' && i === 0) || lf === 'p' ? ' link-glow' : '';
+      h += `<div class="target woven-basket-card${wait ? ' cur' : ''}${b ? ' bonus' : ''}${glowCls}" data-idx="${i}">
+        <div class="nm">${b ? '⭐ ' + nm : nm}</div>
+        <div class="basket-rim"></div>
+        <div class="basket-body">${objs(c, q.item, s.last === i, 28)}${b ? objs(s.left, q.item, false, 28, 'plus flyT') : ''}</div>
+        <div class="cnt">${b ? `${c + s.left} ${q.unit}（已放入剩餘的螢光棒）` : `${c} ${q.unit}`}</div>
+      </div>`;
+    });
+    h += `</div>`;
+  } else if (q.subMode === 'coinCircle') {
+    // 第 2 題：動態出現大雄買到的豆沙包
+    const bought = s.given.length;
+    const glowCls = lf === 'q' || lf === 'p' ? ' link-glow' : '';
+    h += `<div class="pen-showcase${glowCls}" id="targets">`;
+    if (bought === 0) {
+      h += `<span class="muted">（上方每圈滿 5 個壹圓硬幣，這裏就會動態出現 1 個豆沙包！）</span>`;
+    } else {
+      for (let i = 0; i < bought; i++) {
+        h += `<div class="pen-card">${obj('dorayaki', '', 64)}<small>第 ${i+1} 個 ($5)</small></div>`;
+      }
+    }
+    h += `</div>`;
+  } else if (q.subMode === 'customBoxes' && q.item === 'dorayaki') {
+    // 第 3 題：百寶保鮮盒（6 格）
+    h += `<div class="targets" id="targets">`;
+    s.given.forEach((c, i) => {
+      const full = c === q.size;
+      const isExtra = i >= QT(q);
+      const canQuickFill = !full && remain(s) > 0;
+      const glowCls = (lf === 'q' && !isExtra) || (lf === 'p' && !isExtra) ? ' link-glow' : '';
+      let sockets = '';
+      for (let k = 0; k < q.size; k++) {
+        sockets += `<div class="egg-Socket">${k < c ? obj('dorayaki', s.last === i && k === c - 1 ? 'pop' : '', 46) : ''}</div>`;
+      }
+      h += `<div class="target egg-carton-card ${full ? 'full' : 'cur'}${glowCls}" data-idx="${i}">
+        <div class="nm">第 ${i+1} 個保鮮盒 ${full ? '✅' : `(${c}/6個)`}</div>
+        <div class="egg-tray-grid">${sockets}</div>
+        ${canQuickFill ? `<button type="button" class="btn teal quick-fill-btn" data-qfill="${i}">⚡ 裝入此盒</button>` : ''}
+      </div>`;
+    });
+    h += `<div class="inzone-ctrl-card">
+      <button class="btn green" id="bAddBoxIn">➕ 新增保鮮盒</button>
+      <button class="btn gray" id="bSubBoxIn" ${s.given.length > 1 && s.given[s.given.length-1] === 0 ? '' : 'disabled'}>➖ 減少保鮮盒</button>
+    </div></div>`;
+  } else if (q.subMode === 'customBoxes' && q.item === 'cookie') {
+    // 第 5 題：靜香愛心曲奇禮物袋（7 格）
+    h += `<div class="targets" id="targets">`;
+    s.given.forEach((c, i) => {
+      const full = c === q.size;
+      const isLastRemBag = s.done && i === QT(q) && c > 0 && c < q.size;
+      const canQuickFill = !full && remain(s) > 0;
+      const glowCls = (lf === 'q' && full) || (lf === 'p' && full) ? ' link-glow' : '';
+      let mesh = '';
+      for (let k = 0; k < q.size; k++) {
+        if (k < c) mesh += `<div class="orange-slot f">${obj('cookie', s.last === i && k === c - 1 ? 'pop' : '', 38)}</div>`;
+        else if (isLastRemBag) mesh += `<div class="orange-slot owe">${obj('cookie', 'ghost', 34)}</div>`;
+        else mesh += `<div class="orange-slot"></div>`;
+      }
+      h += `<div class="target orange-bag-card ${full ? 'full' : 'cur'}${glowCls}" data-idx="${i}">
+        <div class="nm">第 ${i+1} 袋 ${full ? '✅(滿7塊)' : isLastRemBag ? `⚠️(有${c}塊，尚欠?塊)` : `(${c}/7塊)`}</div>
+        <div class="orange-bag-mesh">${mesh}</div>
+        ${canQuickFill ? `<button type="button" class="btn teal quick-fill-btn" data-qfill="${i}">⚡ 裝入此袋</button>` : ''}
+      </div>`;
+    });
+    h += `<div class="inzone-ctrl-card">
+      <button class="btn green" id="bAddBoxIn">➕ 新增禮物袋</button>
+      <button class="btn gray" id="bSubBoxIn" ${s.given.length > 1 && s.given[s.given.length-1] === 0 ? '' : 'disabled'}>➖ 減少禮物袋</button>
+    </div></div>`;
+  }
+
+  // 下方提示與控制列
+  let nextBannerHTML = '';
+  if (s.done && !s.simShrinked) {
+    if (q.isTwoSubQ && !S.q3Sub) {
+      nextBannerHTML = `
+        <div class="next-step-banner">
+          <div style="font-size:18px;font-weight:900;color:#14532d;margin-bottom:10px">
+            🎉 分物完成！請老師或同學選擇要回答的子問題，觀察分物情景如何變化：
+          </div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn" onclick="selectQ3Sub(1, false)" style="font-size:17px;padding:10px 24px">📌 打開「問題一」</button>
+            <button type="button" class="btn warm" onclick="selectQ3Sub(2, false)" style="font-size:17px;padding:10px 24px">📌 打開「問題二」</button>
+          </div>
+        </div>`;
+    } else {
+      const subTxt = q.isTwoSubQ ? `【問題${S.q3Sub === 1 ? '一' : '二'}】` : '';
+      nextBannerHTML = `
+        <div class="next-step-banner">
+          <div style="font-size:18px;font-weight:900;color:#14532d;margin-bottom:8px">
+            🎉 ${subTxt}請自己數一數下方每份的數量，以及上方還剩下多少！
+          </div>
+          <button type="button" class="btn green pulse" id="bNextToAns" style="font-size:18px;padding:12px 28px;min-height:52px">
+            ➡️ 下一步：縮小分物畫面並開始填寫${subTxt}算式
+          </button>
+        </div>`;
+    }
+  }
+
+  const showHandleBtn = s.done && s.left && !s.handled && (!q.isTwoSubQ || S.q3Sub !== null);
+
+  h += `<div class="live">${liveHTML(q, s)}</div>
+  <div class="bubble"><span id="msg">💡 ${s.msg}</span></div>
+  <div class="ctrl">
+    <button class="btn gray" id="bReset">🔄 重新分物</button>
+    ${q.subMode === 'coinCircle' ? `<button class="btn green" id="bCircle5" ${nd && s.loose >= 5 ? '' : 'disabled'}>⭕ 5元圈一圈 (換 1 個豆沙包)</button>` : ''}
+    ${!q.subMode ? `<button class="btn warm" id="bSplit" ${nd && s.rods ? '' : 'disabled'}>🔨 拆開 1 盒十位 (10 ➔ 10個1)</button>` : ''}
+    <button class="btn teal" id="bRound" ${nd ? '' : 'disabled'}>${share ? `⚡ 派發下一輪（每${q.who} 1 ${q.unit}）` : `⚡ 自動裝滿 1 ${q.cWord}（${q.size}${q.unit}）`}</button>
+    <button class="btn" id="bAll" ${nd ? '' : 'disabled'}>✨ 一鍵完成分物</button>
+  </div>
+  ${showHandleBtn ? `<div class="ctrl"><button class="btn red pulse" id="bHandle">💡 點擊觀察並處理上方餘下的物品！</button></div>` : ''}
+  ${nextBannerHTML}`;
+
+  box.innerHTML = h;
+
+  // 綁定事件
+  $$('#supply .pack').forEach(p => p.onclick = () => { if (!autoRunning) doOpen(p); });
+  if (q.subMode === 'coinCircle') {
+    $$('#supply .coin-unit').forEach((cEl) => {
+      cEl.addEventListener('pointerdown', (e) => {
+        if (busy || autoRunning || s.done) return;
+        e.preventDefault(); isCoinSwiping = true; clickCoin(cEl);
+      });
+      cEl.addEventListener('pointerenter', () => {
+        if (isCoinSwiping && !busy && !autoRunning && !s.done && !cEl.classList.contains('coin-sel')) clickCoin(cEl);
+      });
+    });
+    window.addEventListener('pointerup', () => { isCoinSwiping = false; }, { once: true });
+  } else {
+    $$('#supply .item').forEach(bindDrag);
+  }
+  $$('#supply .rem-item').forEach(x => x.onclick = () => { if (!q.isTwoSubQ || S.q3Sub) handleRem(); });
+  $$('.quick-fill-btn').forEach(btn => btn.onclick = (e) => { e.stopPropagation(); quickFillContainer(+btn.dataset.qfill); });
+
+  $('#bReset').onclick = () => {
+    if (busy || autoRunning) return;
+    S.sims[S.cur] = newSim(QUESTIONS[S.cur]);
+    if (S.cur === 2) S.q3Sub = null;
+    renderQ(); renderSim(); renderAns();
+  };
+  if ($('#bNextToAns')) {
+    $('#bNextToAns').onclick = () => {
+      s.simShrinked = true;
+      renderSim(); renderAns();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+  if ($('#bSplit')) $('#bSplit').onclick = () => { if (!autoRunning) doOpen(); };
+  if ($('#bCircle5')) $('#bCircle5').onclick = () => circleFiveCoins();
+  $('#bRound').onclick = autoFirst;
+  $('#bAll').onclick = instantAll;
+  if ($('#bHandle')) $('#bHandle').onclick = handleRem;
+
+  if (q.subMode === 'customBoxes') {
+    const addFn = () => addCustomContainer();
+    const subFn = () => removeCustomContainer();
+    if ($('#bAddBoxTop')) $('#bAddBoxTop').onclick = addFn;
+    if ($('#bSubBoxTop')) $('#bSubBoxTop').onclick = subFn;
+    if ($('#bAddBoxIn')) $('#bAddBoxIn').onclick = addFn;
+    if ($('#bSubBoxIn')) $('#bSubBoxIn').onclick = subFn;
+  }
+
+  runAnims(s);
+}
+
+async function quickFillContainer(boxIdx) {
+  const q = cq(), s = cs();
+  if (busy || autoRunning || s.done) return;
+  const need = Math.min(q.size - (s.given[boxIdx] || 0), remain(s));
+  if (need <= 0) return;
+  autoRunning = true; FLY = 200;
+  for (let k = 0; k < need; k++) {
+    const items = $$('#supply .item'), srcEl = items[items.length - 1];
+    if (!srcEl) break;
+    await give(boxIdx, srcEl, true);
+  }
+  FLY = 460; autoRunning = false;
+  renderSim();
+}
+
+function flyIn(el, from, delay) {
+  const c = center(el), dx = from.x - c.x, dy = from.y - c.y;
+  el.animate([
+    { transform: `perspective(700px) translate3d(${dx}px,${dy}px,0) scale(.4) rotateY(0)` },
+    { transform: `perspective(700px) translate3d(${dx*.5}px,${dy*.5-100}px,160px) scale(1.4) rotateY(360deg)`, offset: .55 },
+    { transform: 'perspective(700px) translate3d(0,0,0) scale(1) rotateY(720deg)' }
+  ], { duration: 750, delay, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
+}
+
+function runAnims(s) {
+  if (s.burstFrom) { boom(s.burstFrom); $$('#supply .item.new').forEach((el, i) => flyIn(el, s.burstFrom, i * 40)); }
+  if (s.flyFrom && s.flyFrom.length) $$('.flyT').forEach((el, i) => flyIn(el, s.flyFrom[i] || s.flyFrom[0], 200 + i * 90));
+  if (s.allPop) $$('#targets .o').forEach((el, i) => el.animate([{ transform: 'perspective(400px) translateZ(140px) rotateY(180deg) scale(.2)' }, { transform: 'none' }], { duration: 520, delay: Math.min(i * 12, 700), fill: 'backwards', easing: 'ease-out' }));
+  if (s.celebrate && $('#targets')) starBurst(center($('#targets')));
+  Object.assign(s, { burstFrom: null, burstN: 0, flyFrom: null, allPop: false, celebrate: false, newRod: false, last: null });
+}
+
+function fly(src, dst, id, dur = FLY) {
+  return new Promise(res => {
+    const a = center(src), b = center(dst), g = document.createElement('div');
+    g.className = 'flyer'; g.innerHTML = obj(id, '', 52);
+    g.style.left = a.x - 26 + 'px'; g.style.top = a.y - 26 + 'px';
+    document.body.appendChild(g); src.style.visibility = 'hidden';
+    const dx = b.x - a.x, dy = b.y - a.y, lift = Math.min(160, 65 + Math.abs(dx) * .28);
+    g.animate([
+      { transform: 'perspective(700px) translate3d(0,0,0) rotateY(0) scale(1)' },
+      { transform: `perspective(700px) translate3d(${dx*.5}px,${dy*.5-lift}px,150px) rotateY(360deg) scale(1.45)`, offset: .5 },
+      { transform: `perspective(700px) translate3d(${dx}px,${dy}px,0) rotateY(720deg) scale(.75)` }
+    ], { duration: dur, easing: 'ease-in-out' }).onfinish = () => { g.remove(); sparkle(b.x, b.y); res(); };
+  });
+}
+
+function bindDrag(el) {
+  el.addEventListener('pointerdown', e => {
+    if (busy || autoRunning) return;
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY; let ghost = null;
+    el.setPointerCapture(e.pointerId);
+    const clearHover = () => $$('.target.hover').forEach(t => t.classList.remove('hover'));
+    const mv = ev => {
+      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) {
+        ghost = document.createElement('div'); ghost.className = 'flyer drag'; ghost.innerHTML = obj(cq().item, '', 56);
+        document.body.appendChild(ghost); el.classList.add('ghosted');
+      }
+      if (ghost) {
+        ghost.style.left = ev.clientX - 28 + 'px'; ghost.style.top = ev.clientY - 28 + 'px';
+        clearHover();
+        const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.target[data-idx]');
+        if (t) t.classList.add('hover');
+      }
+    };
+    const up = ev => {
+      el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+      if (!ghost) { give(null, el); return; }
+      ghost.remove(); el.classList.remove('ghosted'); clearHover();
+      const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.target[data-idx]');
+      if (t) give(+t.dataset.idx, null);
+    };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+
+async function clickCoin(el) {
+  const s = cs();
+  if (busy || autoRunning || s.done) return;
+  s.selectedCoins++;
+  if (s.selectedCoins < 5) {
+    setMsg(`已點選 ${s.selectedCoins} 個壹圓硬幣，再點選 ${5 - s.selectedCoins} 個就能圈成 5 元買 1 個豆沙包！`);
+    renderSim();
+  } else {
+    await circleFiveCoins(el);
+  }
+}
+
+async function circleFiveCoins(srcEl) {
+  const q = cq(), s = cs();
+  if (busy || s.done || s.loose < 5) return;
+  busy = true;
+  const coinEl = srcEl || $('#supply .coin-unit'), dstEl = $('#targets');
+  if (coinEl && dstEl) await fly(coinEl, dstEl, 'dorayaki', 450);
+  s.loose -= 5; s.selectedCoins = 0; s.given.push(5); busy = false;
+  if (s.loose < 5) finish(q, s);
+  else setMsg(`⭕ 已把 5 個壹圓圈成一圈，下方出現第 ${s.given.length} 個豆沙包！還剩 ${s.loose} 元。`);
+  renderSim();
+  if (s.done) renderAns();
+}
+
+function addCustomContainer() {
+  const q = cq(), s = cs();
+  if (busy || autoRunning) return;
+  const lastCount = s.given[s.given.length - 1];
+  const boxName = q.item === 'dorayaki' ? '保鮮盒' : '禮物袋';
+  if (lastCount < q.size) {
+    setMsg(`⚠️ 第 ${s.given.length} 個${boxName}還有空位（${lastCount}/${q.size}），請先裝滿它再新增！`);
+    shake($(`.target[data-idx="${s.given.length - 1}"]`));
+    return;
+  }
+  if (remain(s) === 0 && (!s.done || s.left === 0)) { setMsg(`所有${q.itemName}已經裝完了，不需要再新增！`); return; }
+  if (q.isTwoSubQ && S.q3Sub === 1 && s.done) {
+    setMsg(`📌 【問題一】只計算放滿半打（6 個）的保鮮盒，餘下的豆沙包不夠放滿 1 盒，不需要新增保鮮盒喔！`);
+    return;
+  }
+  s.given.push(0);
+  if (s.done && s.left > 0 && !s.handled) { handleRem(); return; }
+  setMsg(`➕ 已新增第 ${s.given.length} 個${boxName}！請繼續點選上方${q.itemName}裝入。`);
+  renderSim();
+}
+
+function removeCustomContainer() {
+  const q = cq(), s = cs();
+  if (busy || autoRunning || s.given.length <= 1) return;
+  if (s.given[s.given.length - 1] > 0) { setMsg(`最後一個容器裏已經有${q.itemName}，不能刪除！`); return; }
+  s.given.pop(); renderSim();
+}
+
+function doOpen(el) {
+  const q = cq(), s = cs();
+  if (busy || s.done || !s.rods) return false;
+  el = el || $('#supply .pack');
+  s.burstFrom = el ? center(el) : null;
+  s.rods--; s.loose += 10; s.burstN = 10;
+  setMsg(`🔨 拆開${q.packName}：1 個十 💥 變成 10 個一！現在有 ${s.loose} ${q.unit}散裝${q.itemName}可以分。`);
+  renderSim(); return true;
+}
+
+function canGive(q, s, idx) {
+  const rem = remain(s);
+  const needOpen = { ok: false, msg: `散裝的${q.itemName}分完了，請點擊上方「${q.packName}」拆開成 10 個一！`, shakeRod: true };
+  if (q.mode === 'share') {
+    const min = Math.min(...s.given), allEq = s.given.every(v => v === min);
+    if (allEq && rem < q.n) return { ok: false, msg: `剩下的不夠每${q.who}再分 1 ${q.unit}了，這些就是餘數。` };
+    if (s.loose === 0) return needOpen;
+    const t = idx == null ? s.given.indexOf(min) : idx;
+    if (s.given[t] > min) return { ok: false, msg: `要平均分配喔！請先分給數量較少的${q.who}（橙色框）。`, shake: t };
+    return { ok: true, target: t };
+  }
+  if (q.subMode === 'customBoxes') {
+    const lastIdx = s.given.length - 1, boxName = q.item === 'dorayaki' ? '保鮮盒' : '禮物袋';
+    if (s.given[lastIdx] >= q.size) return { ok: false, msg: `第 ${lastIdx + 1} 個${boxName}已經裝滿 ${q.size} ${q.unit}！請點擊分物區內的「➕ 新增${boxName}」繼續裝！`, shake: lastIdx };
+    const targetIdx = idx != null ? idx : lastIdx;
+    if (s.given[targetIdx] >= q.size) return { ok: false, msg: `這個容器已經裝滿了，請裝入空位或按「➕ 新增」！`, shake: targetIdx };
+    return { ok: true, target: targetIdx };
+  }
+  return { ok: false, msg: '' };
+}
+
+async function give(idx, src) {
+  const q = cq(), s = cs();
+  if (busy || s.done) return false;
+  const c = canGive(q, s, idx);
+  if (!c.ok) {
+    setMsg(c.msg);
+    if (c.shake != null) shake($(`.target[data-idx="${c.shake}"]`));
+    if (c.shakeRod) shake($('#supply .pack'));
+    return false;
+  }
+  busy = true;
+  if (src) {
+    const t = $(`.target[data-idx="${c.target}"]`);
+    const dstZone = t ? (t.querySelector('.plate,.basket-body,.egg-tray-grid,.orange-bag-mesh') || t) : $('#sim');
+    await fly(src, dstZone, q.item);
+  }
+  s.given[c.target]++; s.loose--; s.last = c.target; busy = false;
+  afterGive(q, s); renderSim();
+  if (s.done) renderAns();
+  return true;
+}
+
+function afterGive(q, s) {
+  const rem = remain(s);
+  const openTip = s.loose === 0 && s.rods ? `　散裝用完了，請點擊拆開上方「${q.packName}」！` : '';
+  if (q.mode === 'share') {
+    const k = s.given[0], allEq = s.given.every(v => v === k);
+    if (allEq) {
+      if (rem < q.n) return finish(q, s);
+      setMsg(`第 ${k} 輪分完！每${q.who}有 ${k} ${q.unit}（${q.n} × ${k} ＝ ${q.n * k}）。` + openTip);
+    } else if (openTip) setMsg(openTip.trim());
+    else setMsg(`繼續分！先給還未分到的${q.who}（橙色框）。`);
+    return;
+  }
+  if (q.subMode === 'customBoxes') {
+    const lastIdx = s.given.length - 1, c = s.given[lastIdx];
+    const fullCount = s.given.filter(v => v === q.size).length;
+    if (fullCount === QT(q) && rem === RM(q)) return finish(q, s);
+    const boxName = q.item === 'dorayaki' ? '保鮮盒' : '禮物袋';
+    if (c === q.size) setMsg(`✅ 第 ${lastIdx + 1} 個${boxName}已裝滿 ${q.size} ${q.unit}！請按分物區內的「➕ 新增${boxName}」繼續裝！`);
+    else setMsg(`第 ${lastIdx + 1} 個${boxName}已有 ${c} ${q.unit}，還可放 ${q.size - c} ${q.unit}。`);
+  }
+}
+
+function finish(q, s) {
+  s.done = true; s.left = s.loose; s.loose = 0; s.celebrate = true;
+  if (q.isTwoSubQ && !S.q3Sub) {
+    setMsg(`🎉 分完了！請老師或同學選擇「📌 問題一」或「📌 問題二」，看看不同情境下的處理方法！`);
+  } else if (q.isTwoSubQ && S.q3Sub === 2) {
+    s.given = [...Array(QT(q)).fill(q.size), RM(q)];
+    s.handled = true;
+    setMsg(q.handleMsg());
+  } else if (q.mode === 'share') {
+    setMsg(`🎉 分完了！上方剩下的不夠每${q.who}再分 1 ${q.unit}，這就是「餘數」。💡 請自己數一數每份的數量和上方剩下的數量！`);
+  } else {
+    setMsg(`🎉 分完了！上方剩下的不夠再${q.verb}滿 1 ${q.cWord}。💡 請自己數一數下方完成了多少${q.cWord}，以及上方還剩下多少！`);
+  }
+}
+
+function handleRem() {
+  const q = cq(), s = cs();
+  if (!s.done || s.handled || !s.left || busy) return;
+  if (q.subMode === 'customBoxes' && q.handling !== 'q') {
+    if (s.given.length <= QT(q)) s.given.push(0);
+    s.given[QT(q)] = s.left;
+  }
+  s.handled = true;
+  setMsg(q.handleMsg(QT(q), s.left, D(q)));
+  renderSim();
+}
+
+async function autoFirst() {
+  if (busy || autoRunning) return;
+  const q = cq(), s = cs();
+  if (s.done) return;
+  if (q.subMode === 'coinCircle') { await circleFiveCoins(); return; }
+  autoRunning = true;
+  if (s.rods && s.loose < D(q)) { doOpen(); await sleep(720); }
+  if (q.mode === 'share') {
+    const targetRound = Math.min(...s.given) + 1;
+    for (let i = 0; i < q.n; i++) {
+      if (s.given[i] < targetRound) {
+        if (s.loose === 0 && s.rods > 0) { doOpen(); await sleep(720); }
+        const it = $$('#supply .item').pop();
+        if (!it) break;
+        await give(i, it);
+      }
+    }
+  } else if (q.subMode === 'customBoxes') {
+    if (s.given[s.given.length - 1] >= q.size) s.given.push(0);
+    const boxIdx = s.given.length - 1;
+    while (!s.done && s.given[boxIdx] < q.size && remain(s) > 0) {
+      const it = $$('#supply .item').pop();
+      if (!it) break;
+      await give(boxIdx, it);
+    }
+  }
+  autoRunning = false; renderSim();
+}
+
+function instantAll() {
+  const q = cq(), s = cs();
+  if (busy || autoRunning || s.done) return;
+  const qt = QT(q), r = RM(q);
+  s.rods = 0; s.loose = r; s.selectedCoins = 0;
+  s.given = q.mode === 'share' ? Array(q.n).fill(qt) : Array(qt).fill(q.size);
+  s.allPop = true;
+  finish(q, s); renderSim(); renderAns();
+}
+
+/* ================== 右欄：分步解鎖作答區 ================== */
+function inp(k) {
+  const v = curAns()[k] ?? '';
+  return `<input class="num" data-k="${k}" inputmode="numeric" maxlength="3" autocomplete="off" value="${v}">`;
+}
+
+function getStep3Flag(s) {
+  return s.step3Unlocked[S.cur === 2 ? String(S.q3Sub || 1) : 'default'];
+}
+function setStep3Flag(s, val) {
+  s.step3Unlocked[S.cur === 2 ? String(S.q3Sub || 1) : 'default'] = val;
+}
+
+function getScaffoldStep(q, s, a) {
+  if (!s.done) return 1;
+  if (a.h !== q.handling) return 2;
+  const dv = D(q), qt = QT(q), r = RM(q), prod = dv * qt;
+  const n = k => (a[k] === undefined || a[k] === '') ? NaN : +a[k];
+  let eqOk = n('a') === q.total && n('b') === dv && n('c') === qt && n('e') === r &&
+             n('v_d') === dv && n('v_q') === qt && n('v_p') === prod && n('v_r') === r;
+  if (q.handling === 'q1') eqOk = eqOk && n('x') === qt && n('y') === qt + 1;
+  if (q.handling === 'qr+') eqOk = eqOk && n('x') === qt && n('y') === r && n('z') === qt + r;
+  if (q.handling === 'dr') eqOk = eqOk && n('x') === dv && n('y') === r && n('z') === dv - r;
+  if (eqOk || getStep3Flag(s)) return 4;
+  return 3;
+}
+
+function renderAns() {
+  const q = cq(), a = curAns(), s = cs(), dv = D(q), qt = QT(q), r = RM(q);
+  const curStep = getScaffoldStep(q, s, a);
+  const rObj = curRes();
+
+  const hEq = {
+    qr: '<span class="muted">寫出「商」和「餘數」就可以，不用另列算式 👍</span>',
+    q: '<span class="muted">餘數不夠買/裝滿，只取「商」，不用另列算式 👍</span>',
+    q1: `${inp('x')} ＋ 1 ＝ ${inp('y')}`,
+    'qr+': `${inp('x')} ＋ ${inp('y')} ＝ ${inp('z')}`,
+    dr: `${inp('x')} － ${inp('y')} ＝ ${inp('z')}`
+  }[a.h] || '<span class="muted">請先在上方勾選「答題處理」方法</span>';
+
+  let sent = '';
+  q.sentence.forEach((p, i) => { sent += p; if (i < q.sentence.length - 1) sent += inp('s' + i); });
+
+  const times = [...Array(9)].map((_, i) => {
+    const v = dv * (i + 1), isBest = (i + 1) === qt;
+    return `<span class="${v > q.total ? 'over' : isBest ? 'best-match' : ''}">${dv} × ${i + 1} = ${v}${isBest ? ' ⭐最接近' : ''}</span>`;
+  }).join('');
+
+  const subTitleBanner = q.isTwoSubQ && S.q3Sub ? `
+    <div style="background:${S.q3Sub===1?'#eff6ff':'#fffbeb'};border:2px solid ${S.q3Sub===1?'#3b82f6':'#f59e0b'};border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <b style="color:${S.q3Sub===1?'#1d4ed8':'#b45309'};font-size:15px">目前正在作答：第 3 題【問題${S.q3Sub===1?'一':'二'}】</b>
+      <button type="button" class="btn ${S.q3Sub===1?'warm':''}" style="padding:4px 12px;min-height:32px;font-size:13px" onclick="selectQ3Sub(${S.q3Sub===1?2:1}, true)">🔄 切換對比【問題${S.q3Sub===1?'二':'一'}】</button>
+    </div>` : '';
+
+  const scaffoldBarHtml = `
+    <div class="scaffold-bar">
+      <div class="sc-step done" id="bBackFullSim" style="cursor:pointer" title="點擊重新放大分物畫面">🔍 ① 放大分物 ✓</div>
+      <div class="sc-step ${curStep > 2 ? 'done' : curStep === 2 ? 'active' : ''}">② 答題處理 ${curStep > 2 ? '✓' : ''}</div>
+      <div class="sc-step ${curStep > 3 ? 'done' : curStep === 3 ? 'active' : ''}">③ 橫式與直式 ${curStep > 3 ? '✓' : ''}</div>
+      <div class="sc-step ${rObj?.score === CFG.PER_Q ? 'done' : curStep === 4 ? 'active' : ''}">④ 完成答句 ${rObj?.score === CFG.PER_Q ? '✓' : ''}</div>
+    </div>`;
+
+  const sec1Cls = curStep < 2 ? 'sec locked-sec' : curStep === 2 ? 'sec active-focus-sec' : 'sec';
+  const sec2Cls = curStep < 3 ? 'sec locked-sec' : curStep === 3 ? 'sec active-focus-sec' : 'sec';
+  const sec3Cls = curStep < 4 ? 'sec locked-sec' : curStep === 4 ? 'sec active-focus-sec' : 'sec';
+
+  $('#ans').innerHTML = `
+  ${subTitleBanner}
+  ${scaffoldBarHtml}
+  <div class="${sec1Cls}">
+    <h3>1. 答題處理（根據題意勾選）<span class="req">必選</span></h3>
+    <div class="opts">${H_OPTS.map(([k, t]) =>
+      `<div class="opt ${a.h === k ? 'on' : ''}" data-h="${k}"><span class="box2">${a.h === k ? '✓' : ''}</span><b>${t}</b></div>`
+    ).join('')}</div>
+    ${curStep === 2 && a.h && a.h !== q.handling ? `
+      <div class="rem-warn-banner" style="margin-top:8px">
+        🤔 再想一想！已為你圈出題目黃色關鍵字：<br/>💡 ${q.hTip}
+      </div>` : ''}
+  </div>
+
+  <div class="${sec2Cls}">
+    <h3>2. 列寫橫式和直式 <span class="hint">（點選空格可與左圖連動）</span>
+      <button class="btn gray" id="bTimes" style="font-size:13px;padding:3px 10px;min-height:30px">📖 九因歌提示</button>
+    </h3>
+    <div class="eqRow">【橫式】${inp('a')} ÷ ${inp('b')} ＝ ${inp('c')} … ${inp('e')}</div>
+    <div id="remWarnBox"></div>
+    <div class="eqRow" style="font-size:17px">【處理餘數算式】${hEq}</div>
+    <div class="ldWrap">
+      <div>
+        <div class="hint" style="margin-bottom:4px">【直式】</div>
+        <table class="ld">
+          <tr><td></td><td>${inp('v_q')}</td></tr>
+          <tr><td>${inp('v_d')}</td><td class="br">${q.total}</td></tr>
+          <tr><td></td><td>${inp('v_p')}</td></tr>
+          <tr><td></td><td class="line">${inp('v_r')}</td></tr>
+        </table>
+      </div>
+      <div class="times ${S.showTimes ? '' : 'hidden'}" id="times">${times}</div>
+    </div>
+    ${curStep === 3 ? `
+      <div style="margin-top:10px;text-align:right">
+        <button class="btn green" id="bUnlockStep4" style="font-size:14px;padding:6px 14px;min-height:36px">✅ 檢查算式並解鎖「④ 完成答句」 ➔</button>
+      </div>` : ''}
+  </div>
+
+  <div class="${sec3Cls}">
+    <h3>3. 答句</h3>
+    <div class="sent">答：${sent}</div>
+  </div>
+
+  <div class="ctrl">
+    <button class="btn" id="bCheck">✅ 檢查本題答案</button>
+    <button class="btn gray" id="bClear">重填</button>
+    ${S.cur < NQ - 1 ? '<button class="btn warm" id="bNext">下一題 ➜</button>' : '<button class="btn green" id="bToCh">🌟 進入 4 題小挑戰 ➜</button>'}
+  </div>
+  <div id="fb">${rObj ? rObj.html : '<div class="fb info">💡 請依序完成「答題處理 ➔ 橫式與直式 ➔ 答句」！</div>'}</div>`;
+
+  if ($('#bBackFullSim')) $('#bBackFullSim').onclick = () => { s.simShrinked = false; renderSim(); renderAns(); };
+
+  $$('#ans .opt').forEach(o => o.onclick = () => {
+    a.h = o.dataset.h;
+    if (a.h !== q.handling) { S.kw = true; renderQ(); }
+    renderAns();
+  });
+
+  if ($('#bUnlockStep4')) {
+    $('#bUnlockStep4').onclick = () => {
+      const prod = dv * qt, n = k => (a[k] === undefined || a[k] === '') ? NaN : +a[k];
+      const basicOk = n('a') === q.total && n('b') === dv && n('c') === qt && n('e') === r &&
+                      n('v_d') === dv && n('v_q') === qt && n('v_p') === prod && n('v_r') === r;
+      if (basicOk) { setStep3Flag(s, true); renderAns(); } else check();
+    };
+  }
+
+  const checkRemWarning = () => {
+    const remH = a['e'] !== undefined && a['e'] !== '' ? +a['e'] : NaN;
+    const remV = a['v_r'] !== undefined && a['v_r'] !== '' ? +a['v_r'] : NaN;
+    const warnBox = $('#remWarnBox');
+    if (!warnBox) return;
+    const badRem = (!isNaN(remH) && remH >= dv) ? remH : ((!isNaN(remV) && remV >= dv) ? remV : null);
+    warnBox.innerHTML = badRem !== null
+      ? `<div class="rem-warn-banner">⚠️ 餘數陷阱：你填的餘數是 <b>${badRem}</b>，大於或等於除數 <b>${dv}</b>！每 ${dv} ${q.unit}可以再分多 1 份，餘數一定要<b>細過除數（＜ ${dv}）</b>喔！</div>`
+      : '';
+  };
+
+  $$('#ans input.num').forEach(i => {
+    i.oninput = () => {
+      i.value = i.value.replace(/\D/g, '');
+      a[i.dataset.k] = i.value;
+      i.classList.remove('ok', 'bad');
+      checkRemWarning();
+      if (curStep === 3 && getScaffoldStep(q, s, a) === 4) { setStep3Flag(s, true); renderAns(); }
+    };
+    i.onfocus = () => {
+      const nextLink = { c: 'q', v_q: 'q', v_p: 'p', e: 'r', v_r: 'r' }[i.dataset.k] || null;
+      if (S.activeLinkField !== nextLink) { S.activeLinkField = nextLink; renderSim(); }
+    };
+    i.onblur = () => { if (S.activeLinkField) { S.activeLinkField = null; renderSim(); } };
+  });
+  checkRemWarning();
+
+  $('#bTimes').onclick = () => { S.showTimes = !S.showTimes; $('#times').classList.toggle('hidden'); };
+  $('#bCheck').onclick = check;
+  $('#bClear').onclick = () => { S.ans[ansKey()] = {}; setCurRes(null); setStep3Flag(s, false); renderAns(); renderProgress(); renderTabs(); renderQ(); };
+  if ($('#bNext')) $('#bNext').onclick = () => go(S.cur + 1);
+  if ($('#bToCh')) $('#bToCh').onclick = () => showChallengeView();
+
+  if (rObj) {
+    for (const k in rObj.marks) {
+      const el = $(`#ans input[data-k="${k}"]`);
+      if (el) el.classList.add(rObj.marks[k] ? 'ok' : 'bad');
+    }
+  }
+}
+
+function check() {
+  const q = cq(), a = curAns(), s = cs(), dv = D(q), qt = QT(q), r = RM(q), prod = dv * qt;
+  if (!s.done) { setMsg('💡 請先完成左邊分物！'); shake($('#sim')); return; }
+  const blank = k => a[k] === undefined || a[k] === '';
+  const n = k => blank(k) ? NaN : +a[k];
+  const m = {}, chk = (k, v) => (m[k] = n(k) === v);
+  let sc = 0; const ok = [], bad = [], tips = [];
+
+  if (a.h === q.handling) { sc += 4; ok.push('答題處理'); }
+  else { bad.push('錯答題處理'); tips.push(q.hTip); S.kw = true; renderQ(); }
+
+  [['a', q.total], ['b', dv], ['c', qt], ['e', r]].forEach(([k, v]) => chk(k, v));
+  if (m.a && m.b && m.c && m.e) { sc += 4; ok.push('橫式'); }
+  else {
+    bad.push('錯橫式');
+    if (!m.b) tips.push(q.divTip);
+    if (!isNaN(n('e')) && n('e') >= dv) tips.push(`餘數 ${n('e')} 不可以大於或等於除數 ${dv}！`);
+    tips.push(`請對照左圖：被除數是 ${q.total}，除數是 ${dv}，自己數一數每份的數量（商）和上方剩下的數量（餘數）。`);
+  }
+
+  let heOk = a.h === q.handling;
+  if (q.handling === 'q1') { chk('x', qt); chk('y', qt + 1); heOk = heOk && m.x && m.y; }
+  if (q.handling === 'qr+') { chk('x', qt); chk('y', r); chk('z', qt + r); heOk = heOk && m.x && m.y && m.z; }
+  if (q.handling === 'dr') { chk('x', dv); chk('y', r); chk('z', dv - r); heOk = heOk && m.x && m.y && m.z; }
+  if (heOk) sc += 3; else { bad.push('錯餘數算式'); tips.push(q.hTip); }
+
+  chk('v_q', qt); chk('v_d', dv); chk('v_p', prod); chk('v_r', r);
+  if (m.v_q && m.v_d && m.v_p && m.v_r) { sc += 5; ok.push('直式'); }
+  else { bad.push('錯直式計算'); tips.push(`直式提示：除數是 ${dv}，利用九因歌找出最接近而不超過 ${q.total} 的乘積，相減得出餘數。`); }
+
+  const fa = finalAns(q); let sOk = true;
+  fa.forEach((v, i) => { if (chk('s' + i, v)) sc += 4 / fa.length; else sOk = false; });
+  if (sOk) ok.push('答句');
+  else { bad.push('錯答句'); tips.push('答句請填寫處理餘數後的最終數量，可對照左圖數一數！'); }
+
+  sc = Math.round(sc); const full = sc === CFG.PER_Q;
+  const html = `<div class="fb ${full ? 'good' : 'bad'}"><b>本題得分：${sc} / ${CFG.PER_Q}　${'⭐'.repeat(Math.round(sc / CFG.PER_Q * 3))}</b><br>
+    ${ok.length ? '✅ 做對了：' + ok.join('、') + '<br>' : ''}
+    ${bad.length ? '❌ 要再想想：' + bad.join('、') + '<br>' : ''}
+    ${[...new Set(tips)].map(t => '💡 ' + t).join('<br>')}
+    ${full ? '🎉 本題完全正確，做得非常好！' : ''}</div>`;
+
+  setCurRes({ score: sc, errs: bad, marks: m, html });
+  renderQ(); renderAns(); renderProgress(); renderTabs();
+  if (full) starBurst(center($('#bCheck')));
+}
+
+/* ================== 4 題小挑戰與表揚卡 ================== */
+function renderChallengeSimHTML(cqItem) {
+  const st = S.chSim[cqItem.id], act = st.chosenAction;
+  if (st.step === 0) {
+    return `<div class="chVisualStage">${objs(cqItem.total, cqItem.item, false, 30)}
+      <span class="muted">（共有 ${cqItem.total} 個，請按上方「🔄 1. 模擬分物」看看分出幾份、餘下幾個！）</span></div>`;
+  }
+  let h = `<div class="chVisualStage">`;
+  for (let i = 0; i < cqItem.qt; i++) {
+    const isAddedFirst = act === 'intoFirst' && i === 0;
+    h += `<div class="chMiniGroup ${isAddedFirst ? 'added' : ''}">
+      ${objs(cqItem.div, cqItem.item, false, 24)}
+      ${isAddedFirst ? objs(cqItem.rem, cqItem.item, true, 24) : ''}
+      <span>第${i+1}${cqItem.containerName}${isAddedFirst ? ` (${cqItem.div}+${cqItem.rem}=${cqItem.div+cqItem.rem})` : ''}</span>
+    </div>`;
+  }
+  if (!act) h += `<div class="chMiniGroup rem">${objs(cqItem.rem, cqItem.item, true, 28)}<span>🔴 餘下 ${cqItem.rem} 個（請在下方揀選點樣處理餘數！）</span></div>`;
+  else if (act === 'addBox') h += `<div class="chMiniGroup added">${objs(cqItem.rem, cqItem.item, true, 28)}<span>➕ 第 ${cqItem.qt+1} ${cqItem.containerName}（裝起餘下的 ${cqItem.rem} 個！）</span></div>`;
+  else if (act === 'ignoreRem') h += `<div class="chMiniGroup rem" style="opacity:.55">${objs(cqItem.rem, cqItem.item, false, 26)}<span>✖ 餘下 ${cqItem.rem} ${cqItem.itemName}（不夠 ${cqItem.div} ${cqItem.itemName}買/分 1 份，不計）</span></div>`;
+  else if (act === 'intoFirst') h += `<span style="font-weight:900;color:var(--green)">✨ 已把餘下的 ${cqItem.rem} 個放進「第 1 ${cqItem.containerName}」！（請數數第 1 份現在有幾個）</span>`;
+  else if (act === 'countMissing') {
+    const owe = cqItem.div - cqItem.rem;
+    h += `<div class="chMiniGroup rem">${objs(cqItem.rem, cqItem.item, false, 26)}${objs(owe, cqItem.item, true, 26, 'ghost')}<span>🔍 最後一份有 ${cqItem.rem} 個，紅框虛線還欠 ${owe} 個才滿 ${cqItem.div} 個！</span></div>`;
+  }
+  h += `</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+    <span style="font-size:13px;font-weight:900;color:var(--main)">👉 2. 動手試試怎樣處理這 ${cqItem.rem} 個餘數：</span>
+    <button class="btn ${act==='addBox'?'green':'gray'}" style="padding:4px 10px;min-height:32px;font-size:12.5px" data-ch-act="${cqItem.id}" data-act="addBox">➕ 拿 1 個新容器裝起餘數</button>
+    <button class="btn ${act==='intoFirst'?'green':'gray'}" style="padding:4px 10px;min-height:32px;font-size:12.5px" data-ch-act="${cqItem.id}" data-act="intoFirst">📥 把餘數放進第 1 個容器內</button>
+    <button class="btn ${act==='ignoreRem'?'green':'gray'}" style="padding:4px 10px;min-height:32px;font-size:12.5px" data-ch-act="${cqItem.id}" data-act="ignoreRem">✖ 餘數唔夠買/分（不處理）</button>
+    <button class="btn ${act==='countMissing'?'green':'gray'}" style="padding:4px 10px;min-height:32px;font-size:12.5px" data-ch-act="${cqItem.id}" data-act="countMissing">🔍 數數最後一份還欠多少才滿</button>
+  </div>`;
+  return h;
+}
+
+function renderChallengePanel() {
+  let coreDone = 0;
+  for (let i = 0; i < NQ; i++) if (qResSummary(i)?.score === CFG.PER_Q) coreDone++;
+  if (CHALLENGE_QS.every(c => S.chAns[c.id].ok)) S.chPraiseUnlocked = true;
+
+  let h = `<div class="qcard" style="border-color:#f59e0b;background:#fffbeb">
+    <div class="qtext">
+      <small style="color:#b45309">🌟 課後增潤小挑戰（共 4 題）｜成功完成挑戰可換領印有班別及學號的《品德好學生表揚卡》</small>
+      <div>已完成主課業題數：<b>${coreDone} / 5 題</b>　｜　小挑戰進度：<b>${CHALLENGE_QS.filter(c => S.chAns[c.id].ok).length} / 4 題</b></div>
+    </div>
+    <button class="btn gray" onclick="go(0)">⬅ 返回 5 題課業</button>
+  </div>`;
+
+  CHALLENGE_QS.forEach((cqItem, idx) => {
+    const ca = S.chAns[cqItem.id];
+    let displayTxt = cqItem.text;
+    if (ca.kwOn) cqItem.keywords.forEach(k => { displayTxt = displayTxt.split(k).join(`<mark>${k}</mark>`); });
+    const timesBar = [...Array(9)].map((_, i) => {
+      const p = cqItem.div * (i + 1), isBest = (i + 1) === cqItem.qt;
+      return `<span class="${p > cqItem.total ? 'over' : isBest ? 'best-match' : ''}">${cqItem.div} × ${i + 1} = ${p}${isBest ? ' ⭐最接近' : ''}</span>`;
+    }).join('');
+    let progressiveHtml = '';
+    for (let lv = 1; lv <= ca.hintLv; lv++) progressiveHtml += `<div class="fb info" style="margin-top:6px;font-size:14px">${cqItem.progressiveHints[lv - 1]}</div>`;
+    let diagHtml = '';
+    if (ca.checked && !ca.ok) {
+      const sLine = ca.hOk && !ca.vOk ? `✅ <b>「答題處理」方向完全正確！</b>不過最後數字未對喔。<br/>` :
+                    !ca.hOk && ca.vOk ? `✅ <b>最終答案數字填對了！</b>不過上面「答題處理」勾選錯了喔。<br/>` : `❌ <b>請再想一想：</b><br/>`;
+      diagHtml = `<div class="fb bad" style="margin-top:8px">${sLine}${ca.diagMsg}</div>`;
+    } else if (ca.ok) diagHtml = `<div class="fb good" style="margin-top:8px">🎉 <b>挑戰第 ${idx+1} 題完全正確！</b></div>`;
+
+    const borderCol = ca.ok ? '#22c55e' : ca.checked ? (ca.hOk ? '#f59e0b' : '#f43f5e') : '#cbd5e1';
+    const bgCol = ca.ok ? '#f0fdf4' : ca.checked ? (ca.hOk ? '#fffbeb' : '#fff1f2') : '#fff';
+
+    h += `<div class="chCard" style="border-color:${borderCol};background:${bgCol}">
+      <div class="chHeader">
+        <b style="font-size:18px;color:var(--main)">${obj(cqItem.item, '', 32)} ${cqItem.title} ${ca.ok ? '✅' : ''}</b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn gray" style="padding:5px 10px;min-height:34px;font-size:13px" data-ch-kw="${cqItem.id}">🖍️ ${ca.kwOn ? '隱藏關鍵字' : '圈出關鍵字'}</button>
+          <button class="btn gray" style="padding:5px 10px;min-height:34px;font-size:13px" data-ch-99="${cqItem.id}">📖 九因歌幫手</button>
+          <button class="btn warm" style="padding:5px 12px;min-height:34px;font-size:13px" data-ch-hint="${cqItem.id}" ${ca.hintLv >= 3 ? 'disabled' : ''}>
+            🪜 ${ca.hintLv === 0 ? '開啟第 1 層提示' : ca.hintLv === 1 ? '開啟第 2 層提示 (2/3)' : ca.hintLv === 2 ? '開啟第 3 層算式鷹架 (3/3)' : '已展開全部 3 層提示'}
+          </button>
+        </div>
+      </div>
+      <div style="font-size:18px;font-weight:900;margin-bottom:8px;line-height:1.5">${displayTxt}</div>
+      <div class="times ${ca.show99 ? '' : 'hidden'}" style="max-width:100%;margin-bottom:8px">${timesBar}</div>
+      <div class="chSimBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <span style="font-weight:900;font-size:14px;color:#334155">🧪 互動分物模擬器：</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn teal" style="padding:4px 10px;min-height:32px;font-size:13px" data-sim-step1="${cqItem.id}">🔄 1. 模擬分物 (${cqItem.total} ÷ ${cqItem.div})</button>
+            <button class="btn gray" style="padding:4px 10px;min-height:32px;font-size:13px" data-sim-reset="${cqItem.id}">重設模擬</button>
+          </div>
+        </div>
+        ${renderChallengeSimHTML(cqItem)}
+      </div>
+      ${progressiveHtml}${diagHtml}
+      <div style="margin:10px 0 8px;font-weight:900;font-size:14px;color:var(--main)">1. 請選擇答題處理方法：</div>
+      <div class="opts" style="margin-bottom:10px">
+        ${H_OPTS.map(([k, t]) => `<div class="opt ${ca.h === k ? 'on' : ''}" data-ch-id="${cqItem.id}" data-ch-h="${k}"><span class="box2">${ca.h === k ? '✓' : ''}</span><b>${t}</b></div>`).join('')}
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900">
+          <span>2. 最終答案：</span>
+          <input class="num ${ca.checked ? (ca.vOk ? 'ok' : 'bad') : ''}" data-ch-inp="${cqItem.id}" inputmode="numeric" maxlength="3" value="${ca.val}">
+          <span>${cqItem.unit}</span>
+        </div>
+        <button class="btn teal" style="padding:6px 14px;min-height:38px;font-size:14px" data-ch-chk-one="${cqItem.id}">🔍 檢查此題並獲取引導</button>
+      </div>
+    </div>`;
+  });
+
+  h += `<div class="ctrl" style="margin:18px 0"><button class="btn red" id="bCheckChallenge" style="font-size:18px;padding:12px 28px">🏆 檢查全部 4 題小挑戰並領取表揚卡</button></div>`;
+  if (S.chPraiseUnlocked) h += renderPraiseCardHTML();
+  $('#challengePanel').innerHTML = h;
+
+  $$('[data-ch-kw]').forEach(b => b.onclick = () => { S.chAns[b.dataset.chKw].kwOn = !S.chAns[b.dataset.chKw].kwOn; renderChallengePanel(); });
+  $$('[data-ch-99]').forEach(b => b.onclick = () => { S.chAns[b.dataset.ch99].show99 = !S.chAns[b.dataset.ch99].show99; renderChallengePanel(); });
+  $$('[data-ch-hint]').forEach(b => b.onclick = () => {
+    const id = b.dataset.chHint;
+    if (S.chAns[id].hintLv < 3) S.chAns[id].hintLv++;
+    if (S.chAns[id].hintLv >= 1) S.chAns[id].kwOn = true;
+    if (S.chAns[id].hintLv >= 2 && S.chSim[id].step === 0) S.chSim[id].step = 1;
+    renderChallengePanel();
+  });
+  $$('[data-sim-step1]').forEach(b => b.onclick = () => { S.chSim[b.dataset.simStep1].step = 1; renderChallengePanel(); });
+  $$('[data-ch-act]').forEach(b => b.onclick = () => { S.chSim[b.dataset.chAct] = { step: 2, chosenAction: b.dataset.act }; renderChallengePanel(); });
+  $$('[data-sim-reset]').forEach(b => b.onclick = () => { S.chSim[b.dataset.simReset] = { step: 0, chosenAction: null }; renderChallengePanel(); });
+  $$('[data-ch-h]').forEach(o => o.onclick = () => { S.chAns[o.dataset.chId].h = o.dataset.chH; S.chAns[o.dataset.chId].checked = false; renderChallengePanel(); });
+  $$('[data-ch-inp]').forEach(i => i.oninput = () => { i.value = i.value.replace(/\D/g, ''); S.chAns[i.dataset.chInp].val = i.value; S.chAns[i.dataset.chInp].checked = false; });
+  $$('[data-ch-chk-one]').forEach(b => b.onclick = () => { diagnoseSingleChallenge(b.dataset.chChkOne); renderChallengePanel(); });
+  $('#bCheckChallenge').onclick = checkChallengeAll;
+}
+
+function diagnoseSingleChallenge(id) {
+  const cqItem = CHALLENGE_QS.find(x => x.id === id), ca = S.chAns[id], simSt = S.chSim[id];
+  ca.checked = true; ca.hOk = ca.h === cqItem.handling;
+  const numVal = ca.val !== '' ? +ca.val : NaN;
+  ca.vOk = numVal === cqItem.ans; ca.ok = ca.hOk && ca.vOk;
+  if (ca.ok) { ca.diagMsg = ''; return true; }
+  ca.attempts++;
+  if (ca.hintLv < Math.min(3, ca.attempts)) ca.hintLv = Math.min(3, ca.attempts);
+  if (ca.hintLv >= 1) ca.kwOn = true;
+  if (ca.hintLv >= 2 && simSt.step === 0) simSt.step = 1;
+
+  const msgs = [];
+  if (!ca.hOk) msgs.push('👉 請根據黃色螢光筆圈出的關鍵字，重新選擇「1. 答題處理方法」！');
+  if (!ca.vOk) {
+    if (isNaN(numVal)) msgs.push('👉 請在「2. 最終答案」填入你推算出的數字！');
+    else if (cqItem.wrongDiag && cqItem.wrongDiag[numVal]) msgs.push(cqItem.wrongDiag[numVal]);
+    else { ca.show99 = true; msgs.push(`👉 我們先用上方展開的「📖 九因歌幫手」檢查一下：<code>${cqItem.total} ÷ ${cqItem.div}</code> 的商和餘數分別是多少？`); }
+  }
+  ca.diagMsg = msgs.join('<br/>');
+  return false;
+}
+
+function checkChallengeAll() {
+  let allOk = true;
+  CHALLENGE_QS.forEach(c => { if (!diagnoseSingleChallenge(c.id)) allOk = false; });
+  if (allOk) {
+    S.chPraiseUnlocked = true; renderChallengePanel(); renderTabs();
+    starBurst({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+    setTimeout(() => { const el = document.getElementById('praiseCardSection'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+  } else renderChallengePanel();
+}
+
+function renderPraiseCardHTML() {
+  const clsName = S.cls || '3A', seatNo = (S.no || '1') + ' 號';
+  return `<div id="praiseCardSection" style="background:#fff;border:3px solid #eab308;border-radius:20px;padding:20px;text-align:center;margin-top:20px;box-shadow:0 12px 30px rgba(0,0,0,.12)">
+    <div style="display:inline-block;background:#dcfce7;color:#15803d;font-weight:900;padding:4px 14px;border-radius:99px;margin-bottom:6px">🎉 恭喜你成功完成小挑戰！獲得正慧小學《品德好學生表揚卡》！</div>
+    <h2 style="margin:4px 0 10px;color:var(--main)">🏅 香海正覺蓮社佛教正慧小學 — 品德好學生表揚卡</h2>
+    <div class="praise-card-wrapper">
+      <img src="1.png" alt="品德好學生表揚卡" onerror="this.style.display='none';document.getElementById('praiseFallback').style.display='block'">
+      <div class="praise-overlay-class">${clsName}</div>
+      <div class="praise-overlay-seat">${seatNo}</div>
+      <div class="praise-overlay-tick" style="top:79.5%;left:23.5%">✓</div>
+      <div class="praise-overlay-tick" style="top:79.5%;left:59.5%">✓</div>
+      <div class="praise-overlay-tick" style="top:86.2%;left:23.5%">✓</div>
+      <div class="praise-overlay-tick" style="top:86.2%;left:59.5%">✓</div>
+      <div id="praiseFallback" style="display:none;padding:30px 20px;background:#fffbeb">
+        <h3>香海正覺蓮社佛教正慧小學｜品德好學生表揚卡</h3>
+        <p style="font-size:22px;font-weight:900;color:#1e3a8a">${clsName} 班　${seatNo} 同學</p>
+        <p>現表揚你具備「堅毅：不輕言放棄、勇於嘗試、追求卓越」的良好表現！</p>
+      </div>
+    </div>
+    <div style="margin-top:14px"><button type="button" class="btn green" onclick="downloadPraiseCardPNG()" style="font-size:16px;padding:10px 22px">📥 下載我的表揚卡 (.png)</button></div>
+  </div>`;
+}
+
+function downloadPraiseCardPNG() {
+  const clsName = S.cls || '3A', seatNo = (S.no || '1') + ' 號', img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = img.naturalWidth || 800; cv.height = img.naturalHeight || 1000;
+    const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#1e3a8a'; ctx.font = `900 ${Math.round(cv.width * 0.045)}px "Noto Sans TC",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(clsName, cv.width * 0.165, cv.height * 0.272); ctx.fillText(seatNo, cv.width * 0.43, cv.height * 0.272);
+    ctx.fillStyle = '#e11d48'; ctx.font = `900 ${Math.round(cv.width * 0.042)}px sans-serif`;
+    ctx.fillText('✓', cv.width * 0.235, cv.height * 0.805); ctx.fillText('✓', cv.width * 0.595, cv.height * 0.805);
+    ctx.fillText('✓', cv.width * 0.235, cv.height * 0.872); ctx.fillText('✓', cv.width * 0.595, cv.height * 0.872);
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `正慧小學_品德好學生表揚卡_${clsName}_${S.no || 1}號.png`; a.click();
+  };
+  img.onerror = () => alert('無法載入表揚卡底圖 (1.png)，請直接截圖保存！');
+  img.src = '1.png';
+}
+
+/* ================== 交卷與老師雲端後台 ================== */
+function submit() {
+  let done = 0, total = 0; const errList = [], rowsHtml = [];
+  for (let i = 0; i < NQ; i++) {
+    const r = qResSummary(i);
+    if (r) { done++; total += r.score; }
+    const eTxt = !r ? '未作答' : (r.errs && r.errs.length ? r.errs.join('、') : '✅ 全對');
+    if (!r || (r.errs && r.errs.length)) errList.push(`題${i+1}(${!r ? '未作答' : r.errs.join('/')})`);
+    rowsHtml.push(`<tr><td>第 ${i+1} 題</td><td>${r ? r.score : 0} / ${CFG.PER_Q}</td><td>${eTxt}</td></tr>`);
+  }
+  const pass = total >= CFG.PASS;
+  const rec = { time: new Date().toLocaleString('zh-HK'), cls: S.cls || '3A', no: S.no || 1, done: `${done}/${NQ}`, score: total, pass, errors: errList.join('、') || '全對' };
+  if (typeof window.saveCloudRecord === 'function') window.saveCloudRecord(rec);
+
+  openModal(`<div style="text-align:center">
+    <div style="font-size:54px">${pass ? '🏆' : '💪'}</div>
+    <h2 style="margin:6px 0;color:var(--main)">${rec.cls} 班 ${rec.no} 號　課業總分：${total} / 100</h2>
+    <div style="font-size:28px">${'⭐'.repeat(Math.round(total / 20))}</div>
+    <p style="font-size:17px;font-weight:800">${pass ? '達標了！別忘了完成「4題小挑戰」換領表揚卡！' : '未達 70 分，請看看提示修改錯題再試一次！'}</p>
+    <table class="rec"><tr><th>題目</th><th>得分</th><th>錯誤細項診斷</th></tr>${rowsHtml.join('')}</table>
+    ${S.chPraiseUnlocked ? renderPraiseCardHTML() : `<div style="margin:12px 0"><button class="btn warm" onclick="closeModal();showChallengeView()">🌟 前往 4 題小挑戰換領《品德好學生表揚卡》</button></div>`}
+    <button class="btn" onclick="closeModal()">關閉視窗</button>
+  </div>`);
+}
+
+function openModal(h) { $('#modalBox').innerHTML = h; $('#modal').classList.remove('hidden'); }
+function closeModal() { $('#modal').classList.add('hidden'); }
+
+const APPS_SCRIPT_CODE = `function doGet() {
+  var sheet = SpreadsheetApp.openById("1aN8XDeLJJWfpFkM64v6JgA3dKmH_MWlWOhaxYi6CPIQ").getSheets()[0];
+  return ContentService.createTextOutput(JSON.stringify(sheet.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var sheet = SpreadsheetApp.openById("1aN8XDeLJJWfpFkM64v6JgA3dKmH_MWlWOhaxYi6CPIQ").getSheets()[0];
+  if (sheet.getLastRow() === 0) sheet.appendRow(["提交時間","班別","學號","完成題數","分數","是否達標","需加強題目","Timestamp"]);
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.timeStr,d.className,d.seatNum,d.expDone,d.score,d.passed?"達標":"未達標",d.weakPoints,d.timestampMs]);
+  return ContentService.createTextOutput("OK");
+}`;
+
+function teacherLogin() {
+  openModal(`<h2>🔒 老師雲端成績庫驗證</h2>
+    <p style="font-weight:700">請輸入老師專用密碼：</p>
+    <input type="password" id="pin" placeholder="請輸入老師密碼" style="font-size:18px;padding:8px 12px;border-radius:10px;border:2px solid #94a3b8;text-align:center">
+    <p id="pinErr" style="color:var(--red);font-weight:800"></p>
+    <button class="btn" id="bPin">確認開啟</button> <button class="btn gray" onclick="closeModal()">取消</button>`);
+  $('#bPin').onclick = () => {
+    if (CFG.PINS.includes($('#pin').value.trim())) { if (typeof window.refreshSheetData === 'function') window.refreshSheetData(); teacherPanel('all'); }
+    else $('#pinErr').textContent = '密碼不正確，請再試一次！';
+  };
+}
+
+function teacherPanel(filter) {
+  const all = typeof window.getCloudRecords === 'function' ? window.getCloudRecords() : [];
+  const rows = filter === 'all' ? all : all.filter(r => r.cls === filter);
+  const avg = rows.length ? Math.round(rows.reduce((t, r) => t + (Number(r.score)||0), 0) / rows.length) : 0;
+
+  openModal(`<h2>📊 三年級除法(3.2) — 老師雲端 Excel 成績庫</h2>
+  <div class="ctrl" style="justify-content:flex-start">篩選班別：
+    <select id="fCls" style="font-size:15px;padding:6px 10px;border-radius:8px;border:2px solid #94a3b8;font-weight:800">
+      ${['all','3A','3B','3C','3D','3E'].map(c => `<option value="${c}" ${c === filter ? 'selected' : ''}>${c === 'all' ? '全部班別 (3A - 3E)' : c + ' 班'}</option>`).join('')}
+    </select>
+    <a class="btn green" href="https://docs.google.com/spreadsheets/d/1aN8XDeLJJWfpFkM64v6JgA3dKmH_MWlWOhaxYi6CPIQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">📗 打開 Google 試算表</a>
+    <button class="btn" id="bCsv">📥 匯出 Excel (.csv)</button>
+    <button class="btn red" id="bClr">🗑️ 清除本機記錄</button>
+    <button class="btn gray" onclick="closeModal()">關閉</button>
+  </div>
+  <p style="font-weight:800">共 ${rows.length} 筆記錄｜平均分 ${avg} 分｜達標 ${rows.filter(r => r.pass).length} 人</p>
+  <table class="rec">
+    <tr><th>提交時間</th><th>班別</th><th>學號</th><th>完成題數</th><th>總分</th><th>達標 (≥70)</th><th>錯誤細項診斷</th></tr>
+    ${rows.map(r => `<tr><td>${r.time}</td><td><b>${r.cls}</b></td><td><b>${r.no} 號</b></td><td>${r.done}</td><td style="font-weight:900;color:${r.pass ? 'var(--green)' : 'var(--red)'}">${r.score} 分</td><td>${r.pass ? '✅' : '❌'}</td><td style="text-align:left">${r.errors || '全對'}</td></tr>`).join('') || '<tr><td colspan="7">暫時沒有記錄</td></tr>'}
+  </table>
+  <details style="margin-top:10px;background:#f0f9ff;padding:10px;border-radius:10px;border:1.5px solid #93c5fd">
+    <summary style="cursor:pointer;font-weight:900;color:var(--main)">⚙️ Google Sheet 寫入設定</summary>
+    <p style="font-size:13px">Apps Script 網址：<input type="text" id="urlIn" style="width:100%;font-size:14px;padding:6px;margin-top:4px" value="${localStorage.getItem(STORAGE_GAS_KEY) || ''}"></p>
+    <button class="btn" id="bSaveUrl">儲存網址</button> <button class="btn warm" id="bCopy">📋 複製 Apps Script</button>
+  </details>`);
+
+  $('#fCls').onchange = e => teacherPanel(e.target.value);
+  $('#bCsv').onclick = () => {
+    const csv = '\ufeff提交時間,班別,學號,完成題數,總分,達標,錯誤細項診斷\n' + rows.map(r => [r.time, r.cls, r.no, r.done, r.score, r.pass ? '是' : '否', r.errors].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); l.download = '三年級除法3.2成績表.csv'; l.click();
+  };
+  $('#bClr').onclick = () => { if (confirm('確定清除本機記錄？')) { localStorage.removeItem(LS_REC); teacherPanel(filter); } };
+  $('#bSaveUrl').onclick = () => { localStorage.setItem(STORAGE_GAS_KEY, $('#urlIn').value.trim()); alert('已儲存網址！'); };
+  $('#bCopy').onclick = () => navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => alert('已複製 Apps Script！'));
+}
+</script>
+</body>
+</html>
